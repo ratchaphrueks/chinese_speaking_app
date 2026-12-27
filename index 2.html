@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121820">
+<title>Ni Hao Talk v8 · ครูสอนพูดจีนกับ AI</title>
+<style>:root{--bg:#121820;--bg2:#1a222c;--card:#202a36;--line:#2e3a48;--tx:#e9eef4;--mu:#93a1b1;--ac:#3fb6f2;--ac2:#2a9fd8;--ok:#58cc6a;--warn:#f2b84b;--bad:#ef6a6a;--or:#ff9f43;--pu:#b68cff;--r:18px;
+--zh:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC",sans-serif}
+body.light{--bg:#f5f7fa;--bg2:#ffffff;--card:#ffffff;--line:#dfe5ec;--tx:#1d2630;--mu:#66727f;--ac:#1d9be0;--ac2:#1585c4}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI","Noto Sans Thai","Leelawadee UI",Tahoma,sans-serif}
+.zh{font-family:var(--zh)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}
+a{color:var(--ac)}
+.app{max-width:640px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+.screen{display:none;flex:1;flex-direction:column;padding:16px 16px 24px}
+.screen.on{display:flex}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.top h1{font-size:20px;margin:0;flex:1}
+.ib{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:var(--bg2);border:1px solid var(--line);flex:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.muted{color:var(--mu);font-size:14px}
+.sec{font-weight:700;margin:18px 2px 8px;font-size:15px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{padding:8px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px}
+.seg button.sel{background:var(--ac);border-color:var(--ac);color:#fff}
+.seg button .vb{font-size:10px;opacity:.85;display:block}
+.btn{display:block;width:100%;padding:14px;border-radius:16px;background:var(--ac);color:#fff;font-weight:700;font-size:16px;box-shadow:0 4px 0 var(--ac2)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--ac2)}
+.btn.ghost{background:var(--card);color:var(--tx);border:1px solid var(--line);box-shadow:none}
+.btn.sm{display:inline-block;width:auto;padding:8px 14px;font-size:14px;border-radius:12px;box-shadow:0 3px 0 var(--ac2)}
+.btn.sm.ghost{box-shadow:none}
+.btn.red{background:var(--bad);box-shadow:0 4px 0 #b84545}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+.diag{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pill{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--bg2);border:1px solid var(--line)}
+.pill.g{color:var(--ok)}.pill.y{color:var(--warn)}.pill.r{color:var(--bad)}
+.warnbox{background:color-mix(in srgb,var(--warn) 14%,var(--card));border:1px solid color-mix(in srgb,var(--warn) 40%,var(--line));border-radius:14px;padding:10px 12px;font-size:14px;margin-top:10px}
+.infobox{background:color-mix(in srgb,var(--ac) 10%,var(--card));border:1px solid color-mix(in srgb,var(--ac) 35%,var(--line));border-radius:14px;padding:10px 12px;font-size:14px;margin-top:10px}
+.badbox{background:color-mix(in srgb,var(--bad) 12%,var(--card));border:1px solid color-mix(in srgb,var(--bad) 40%,var(--line));border-radius:14px;padding:10px 12px;font-size:14px;margin-top:10px}
+.okbox{background:color-mix(in srgb,var(--ok) 12%,var(--card));border:1px solid color-mix(in srgb,var(--ok) 40%,var(--line));border-radius:14px;padding:10px 12px;font-size:14px;margin-top:10px}
+#call{padding:0}
+.callbar{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.callbar .tt{flex:1;text-align:center;font-size:13px;color:var(--mu)}
+.stage{display:flex;flex-direction:column;align-items:center;padding:4px 16px 0}
+.who{text-align:center;margin-bottom:6px}.who b{font-size:18px}.who div{font-size:12px;color:var(--mu)}
+.avatar{width:min(36vw,150px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;transition:box-shadow .3s}
+.avatar.speaking{box-shadow:0 0 0 10px color-mix(in srgb,var(--pc) 25%,transparent),0 0 0 22px color-mix(in srgb,var(--pc) 10%,transparent)}
+.avatar svg{width:100%;height:100%}
+.mouth{transform-origin:100px 142px;transform-box:view-box}
+.speaking .mouth{animation:talk .22s infinite alternate}
+@keyframes talk{from{transform:scaleY(.4)}to{transform:scaleY(1.25)}}
+.sub{margin-top:10px;max-width:100%;min-height:48px;text-align:center}
+.sub .box{display:inline-block;background:rgba(10,14,20,.85);color:#fff;border-radius:12px;padding:6px 14px 8px}
+body.light .sub .box{background:#26313d}
+.sub .tag{display:block;font-size:10px;color:#9fb3c6;text-align:left;margin-bottom:2px}
+.sub .py{font-size:13px;color:#a9d8f5;display:block}
+.sub .hz{font-size:20px;font-family:var(--zh)}
+.sub .hz span.done{color:#8fe3a0}
+.sub .th{font-size:13px;color:#d7dde4;display:block;margin-top:2px}
+.state{font-size:13px;color:var(--mu);margin:8px 0 2px;text-align:center;min-height:20px}
+.chat{flex:1;overflow:auto;padding:6px 14px 10px;max-height:34vh;min-height:90px}
+.chat .b{display:flex;gap:8px;margin:8px 0;align-items:flex-end}
+.chat .b.me{flex-direction:row-reverse}
+.chat .bb{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:7px 11px;max-width:84%}
+.chat .me .bb{background:color-mix(in srgb,var(--ac) 18%,var(--card))}
+.chat .bb .zh{font-size:17px}.chat .bb .p{font-size:12px;color:var(--mu)}
+.chat .tipline{font-size:12px;color:var(--pu);margin-top:3px}
+.chat .failline{font-size:12px;color:var(--bad);margin-top:4px}
+.chat .failline button{color:#fff;background:var(--ac);border-radius:8px;padding:2px 10px;margin-left:6px;font-size:12px}
+.dot{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:13px}
+.live{font-size:14px;text-align:center;color:var(--tx);min-height:20px;padding:0 16px}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px 20px;background:var(--bg2);border-top:1px solid var(--line);position:relative}
+.ctl{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-size:19px;background:var(--card);border:1px solid var(--line);position:relative;flex:none}
+.ctl small{position:absolute;bottom:-17px;font-size:10px;color:var(--mu);white-space:nowrap}
+.ctl.cc{font-weight:800;font-size:13px;line-height:1}
+.ctl.cc.off{opacity:.55;text-decoration:line-through}
+.ctl.cc .lv{display:flex;gap:2px;margin-top:3px;justify-content:center}
+.ctl.cc .lv i{width:6px;height:6px;border-radius:2px;background:var(--line)}
+.ctl.cc .lv i.on{background:var(--ac)}
+.mic{flex:1;max-width:220px;height:58px;border-radius:18px;background:var(--ac);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 0 var(--ac2)}
+.mic.rec{background:var(--bad);box-shadow:0 4px 0 #b84545}
+.wave{display:none;gap:3px;align-items:center;height:22px}
+.rec .wave{display:flex}
+.wave i{width:4px;background:#fff;border-radius:2px;height:6px;transition:height .08s}
+.subbar{display:flex;justify-content:center;gap:12px;padding:0 0 12px;background:var(--bg2);flex-wrap:wrap}
+.subbar button{font-size:13px;color:var(--mu);padding:4px 8px;border-radius:10px}
+.subbar button.th.rec{color:#fff;background:var(--bad)}
+.ccmenu{position:absolute;right:10px;bottom:84px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:6px;z-index:15;display:none;width:260px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.ccmenu.on{display:block}
+.ccmenu .h{font-size:12px;color:var(--mu);padding:4px 8px}
+.ccmenu button{display:flex;width:100%;text-align:left;gap:10px;align-items:center;padding:9px 10px;border-radius:10px}
+.ccmenu button.sel{background:color-mix(in srgb,var(--ac) 18%,var(--card))}
+.ccmenu .rd{width:18px;height:18px;border-radius:50%;border:2px solid var(--mu);flex:none;display:grid;place-items:center}
+.ccmenu .sel .rd{border-color:var(--ac)}.ccmenu .sel .rd::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--ac)}
+.ccmenu small{display:block;color:var(--mu);font-size:12px}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.sheet.on{display:flex}
+.sheet .in{background:var(--bg2);width:100%;max-width:640px;max-height:90vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px 26px;border:1px solid var(--line)}
+.sheet h3{margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+#sheetVocab,#sheetPaste{z-index:25}
+.chip{display:inline-flex;flex-direction:column;align-items:center;padding:8px 12px;margin:4px;border-radius:12px;border:2px solid #6f8f3a;background:var(--card);min-width:92px;max-width:180px;vertical-align:top}
+.chip .p{font-size:12px;color:#9cc55a}.chip .h{font-size:20px;font-family:var(--zh);color:#9cd34f}.chip .t{font-size:11px;color:var(--mu);text-align:center}
+.chip .why{font-size:10px;color:var(--pu);text-align:center}
+.chip .go{font-size:10px;color:var(--ac);margin-top:2px}
+body.light .chip .h{color:#4e8a12}
+textarea,input,select{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:inherit}
+textarea{font-size:18px;min-height:90px;font-family:var(--zh),system-ui}
+.set{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.set label{flex:1}.set select{width:auto}
+.tg{width:48px;height:28px;border-radius:99px;background:var(--line);position:relative;flex:none}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
+.tg.on{background:var(--ok)}.tg.on::after{left:23px}
+.score{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-size:25px;font-weight:800;flex:none}
+.ring span{width:72px;height:72px;border-radius:50%;background:var(--card);display:grid;place-items:center}
+.tcard{margin-top:14px}
+.lab{font-size:12px;color:var(--mu);margin-top:12px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:600}
+.zhb{font-family:var(--zh);font-size:19px;line-height:1.7}
+.pyb{font-size:13px;color:var(--ac)}
+.thb{font-size:13px;color:var(--mu)}
+.badge{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;float:right}
+.badge.good{background:color-mix(in srgb,var(--ok) 20%,transparent);color:var(--ok)}
+.badge.ok{background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--warn)}
+.badge.wrong{background:color-mix(in srgb,var(--bad) 20%,transparent);color:var(--bad)}
+.badge.na{background:var(--bg2);color:var(--mu)}
+.hl{font-family:var(--zh);font-size:20px;line-height:2.2;background:var(--bg2);border-radius:12px;padding:6px 10px;margin-top:4px}
+.hl span{border-radius:4px;padding:1px 2px}
+.hl .ok{color:var(--ok)}
+.hl .wrong s,.hl .unclear s{color:var(--bad);text-decoration:line-through;text-decoration-thickness:2px;background:color-mix(in srgb,var(--bad) 14%,transparent);border-radius:4px;padding:0 2px}
+.hl .wrong b,.hl .unclear b{color:#fff;background:var(--ok);font-weight:700;border-radius:4px;margin-left:3px;padding:0 4px;font-size:17px}
+.hl .unclear s{text-decoration-style:wavy}
+.hl .nofix{color:var(--bad);text-decoration:line-through}
+.hl .filler,.hl .repeat{color:var(--or);text-decoration:line-through;opacity:.8;font-size:16px}
+.hl .foreign{color:var(--pu);border-bottom:2px dotted var(--pu)}
+.hl .num{font-size:10px;vertical-align:super;color:var(--mu);margin-left:1px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:11px;color:var(--mu);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.fix{display:flex;gap:8px;padding:6px 10px;margin:6px 0;font-size:14px;background:var(--bg2);border-radius:10px;border-left:3px solid var(--bad)}
+.fix.f-filler,.fix.f-repeat{border-left-color:var(--or)}.fix.f-foreign{border-left-color:var(--pu)}
+.fix .n{font-weight:800;color:var(--mu);flex:none}
+.fix .zhf{font-family:var(--zh);font-size:16px}
+.fix del{color:var(--bad)}.fix ins{color:var(--ok);text-decoration:none;font-weight:700}
+.mean{background:color-mix(in srgb,var(--pu) 12%,var(--bg2));border-radius:12px;padding:10px 12px;margin-top:8px;font-size:15px}
+.mean b{color:var(--pu)}
+.better{background:color-mix(in srgb,var(--ok) 12%,var(--bg2));border-radius:12px;padding:10px 12px;margin-top:8px;border:1px solid color-mix(in srgb,var(--ok) 35%,transparent)}
+.miss{border-left:3px dashed var(--bad);padding:6px 10px;margin:6px 0;font-size:14px;background:var(--bg2);border-radius:0 10px 10px 0}
+.acc{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.acc button{font-size:12px;padding:4px 9px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.acc button.playing{border-color:var(--ac);color:var(--ac)}
+.acc .all{border-color:var(--ac);color:var(--ac)}
+ul.cl{margin:6px 0;padding-left:20px}
+.hist{display:flex;justify-content:space-between;align-items:center;padding:12px;margin-bottom:8px;text-align:left}
+.toast{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);background:#000d;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:60;display:none;max-width:90%;text-align:center}
+.toast.on{display:block}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--mu);border-top-color:transparent;border-radius:50%;animation:sp 1s linear infinite;vertical-align:-2px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.vhead{text-align:center;padding:6px 0 4px}
+.vhead .h{font-family:var(--zh);font-size:44px;color:#9cd34f;line-height:1.2}
+body.light .vhead .h{color:#4e8a12}
+.vhead .p{color:#9cc55a;font-size:16px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:12px 0 6px;padding-bottom:4px}
+.tabs button{flex:none;padding:8px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:13px}
+.tabs button.sel{background:var(--ac);border-color:var(--ac);color:#fff}
+.prac{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:10px}
+.prac .task{font-size:14px;color:var(--mu)}
+.prac .target{font-family:var(--zh);font-size:22px;margin:6px 0}
+.thprompt{font-size:18px;margin:6px 0;font-weight:600}
+.pmic{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:54px;border-radius:16px;background:var(--ac);color:#fff;font-weight:800;margin-top:10px;box-shadow:0 4px 0 var(--ac2)}
+.pmic.rec{background:var(--bad);box-shadow:0 4px 0 #b84545}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;border-radius:9px}
+details summary{cursor:pointer;color:var(--ac);font-size:14px}
+code{background:var(--bg2);padding:1px 6px;border-radius:6px;font-size:13px}
+.vtog{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 4px}
+.vtog .lb{font-size:12px;color:var(--mu);margin-right:2px}
+.vtog button{font-size:13px;padding:6px 11px;border-radius:999px;background:var(--bg2);border:1px solid var(--line)}
+.vtog button.on{background:color-mix(in srgb,var(--ac) 22%,var(--card));border-color:var(--ac);color:var(--tx)}
+.vtog button.off{opacity:.65;text-decoration:line-through}
+.vtog .preset{border-style:dashed}
+.hidebox{font-size:14px;color:var(--mu);background:var(--bg2);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;text-align:center}
+.hidebox button{color:var(--ac);font-size:13px;margin-left:6px}
+.bigplay{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:14px;background:var(--bg2);border:1px solid var(--ac);color:var(--ac);font-weight:700;margin:6px 6px 0 0}
+/* v6 review */
+.revtools{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.revtools button{padding:9px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:14px}
+.revtools button.rec{background:var(--bad);color:#fff;border-color:var(--bad)}
+.revtools button.rec .wave{display:flex}
+.langtag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);color:var(--mu);margin-left:6px}
+.setup{border:2px solid var(--ac)}
+.setup ol{margin:6px 0;padding-left:20px;font-size:14px}
+/* v8 */
+.teach{margin-top:8px;background:color-mix(in srgb,var(--ok) 10%,var(--card));border:1px solid color-mix(in srgb,var(--ok) 40%,var(--line));border-radius:14px;padding:8px 12px;text-align:left}
+.teach .tt{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mu);font-weight:700}
+.teach .tt button{font-size:12px;color:var(--ac)}
+.teach .tw .h{font-size:24px;font-family:var(--zh);color:#9cd34f;margin-right:6px}
+body.light .teach .tw .h{color:#4e8a12}
+.teach .task{margin-top:4px;font-size:14px;font-weight:600}
+.teach.min .more{display:none}
+.hsk{font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--ok);color:#06210c;margin-left:4px}
+.chip .hk{font-size:10px;font-weight:800;color:var(--ok)}
+.picsvg{width:100%;height:auto;border-radius:14px;display:block;background:#ddd}
+.pw{display:inline-block;margin:3px;padding:5px 10px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);font-size:14px}
+.scl{display:flex;align-items:center;gap:8px;font-size:13px}.scl span{width:110px;color:var(--mu)}.scl .bar{flex:1}.scl b{width:28px;text-align:right}
+.mini{font-size:12px;color:var(--ac);padding:0 6px}
+.checkline{font-size:12px;margin-top:3px}
+</style></head><body>
+<div class="app">
+  <section id="home" class="screen on">
+    <div class="top">
+      <h1>🗣️ Ni Hao Talk <span class="muted" style="font-weight:400">ฝึกพูดจีน</span></h1>
+      <button class="ib" id="btnHistory" title="ประวัติ/คลังคำศัพท์">📚</button>
+      <button class="ib" id="btnSettings" title="ตั้งค่า">⚙️</button>
+    </div>
+    <div id="setupCard"></div>
+    <div class="card" style="margin-top:12px">
+      <div style="font-weight:700">คุยกับครูจีน — คุยเรื่องอะไรก็ได้ + ครูสอนคำศัพท์ HSK 3–4 ระหว่างคุย</div>
+      <div class="muted">ครูจะตอบ ชวนคุย แก้ประโยคให้ และสอนคำใหม่ HSK 3–4 ทีละคำ (ความหมาย + ตัวอย่าง) แล้วให้คุณแต่งประโยคด้วยคำนั้นตามเรื่องที่คุยอยู่ · พูดจีน/ไทย/อังกฤษปนได้ · ตรวจ/แก้ข้อความก่อนส่ง · พูด “不聊了 / 拜拜 / ไม่คุยแล้ว” หรือกด “จบ & ดูผล”</div>
+      <div class="diag" id="diag"></div>
+      <div id="diagWarn"></div>
+    </div>
+    <div class="sec">เลือกครู (เสียงผู้หญิง / เสียงผู้ชาย)</div>
+    <div class="seg" id="personaSeg"></div>
+    <div style="margin-top:22px"><button class="btn" id="btnStart">เริ่มคุยกับครู 📞</button></div>
+    <div style="margin-top:12px"><button class="btn ghost" id="btnPic">🖼️ ฝึกอธิบายรูปภาพ (100 รูป) — ครูตรวจ + สอนคำศัพท์</button></div>
+  </section>
+
+  <section id="call" class="screen">
+    <div class="callbar">
+      <button class="ib" id="btnHang" title="วางสาย">✕</button>
+      <div class="tt" id="progTxt"></div>
+      <button class="btn sm" id="btnEnd">จบ & ดูผล</button>
+    </div>
+    <div class="stage">
+      <div class="who"><b class="zh" id="pName"></b><div id="pInfo"></div></div>
+      <div class="avatar" id="avatar"></div>
+      <div class="sub" id="sub"></div>
+      <div class="state" id="state"></div>
+      <div id="teach" style="width:100%"></div>
+    </div>
+    <div class="chat" id="chat"></div>
+    <div class="live zh" id="live"></div>
+    <div class="controls">
+      <button class="ctl" id="btnReplay" title="ฟังซ้ำ">↻<small>ฟังซ้ำ</small></button>
+      <button class="ctl" id="btnSlow" title="ฟังช้า">🐢<small>ฟังช้า</small></button>
+      <button class="mic" id="btnMic"><span class="wave"><i></i><i></i><i></i><i></i><i></i></span><span id="micLabel">🎙 พูด</span></button>
+      <button class="ctl" id="btnHint" title="ช่วยคิด">💡<small>ช่วยคิด</small></button>
+      <button class="ctl cc" id="btnCC" title="ซับไตเติล"><span>CC</span><span class="lv" id="ccLv"><i></i><i></i><i></i></span><small id="ccLab">จีน</small></button>
+      <div class="ccmenu" id="ccMenu"></div>
+    </div>
+    <div class="subbar">
+      <button class="th" id="btnMicTh"><span class="wave"><i></i><i></i><i></i><i></i><i></i></span><span id="micThLabel">🇹🇭 พูดไทย</span></button>
+      <button id="btnType">⌨️ พิมพ์แทน</button>
+    </div>
+  </section>
+
+  <section id="report" class="screen">
+    <div class="top"><button class="ib" id="btnRepHome" title="หน้าแรก">🏠</button><h1>ผลการฝึกพูด</h1><button class="ib" id="btnCopy" title="คัดลอกรายงาน">📋</button></div>
+    <div id="repBody"></div>
+  </section>
+
+    <section id="pic" class="screen">
+    <div class="top"><button class="ib" id="btnPicHome" title="หน้าแรก">←</button><h1>🖼️ อธิบายรูปภาพ</h1><span class="muted" id="picProg"></span></div>
+    <div class="card">
+      <div id="picTitle" style="margin-bottom:8px"></div>
+      <div id="picStage"></div>
+      <div class="row" style="margin-top:8px"><button class="btn sm ghost" id="picPrev">◀ ก่อนหน้า</button><button class="btn sm ghost" id="picRand">🎲 สุ่มรูปที่ยังไม่ทำ</button><button class="btn sm ghost" id="picNext">ถัดไป ▶</button></div>
+      <div class="infobox">พูดอธิบายรูปเป็นภาษาจีน 3–6 ประโยค: มีอะไรบ้าง อยู่ตรงไหน ใครกำลังทำอะไร บรรยากาศ/อากาศเป็นยังไง คุณรู้สึกยังไง</div>
+      <details style="margin-top:8px"><summary>🧩 รูปประโยคช่วยพูด</summary><div class="zh" style="line-height:2;margin-top:4px">这张图片里有…… · ……在……旁边 / 前面 / 后面 / 上面 / 里 · ……正在…… · 看起来…… · 我觉得…… · 除了……以外，还有……</div></details>
+      <details id="picWordsBox" style="margin-top:6px"><summary>👀 แอบดูคำศัพท์ในรูป (ลองพูดเองก่อน)</summary><div id="picWords" style="margin-top:4px"></div></details>
+      <button class="pmic" id="picMic"><span class="wave"><i></i><i></i><i></i><i></i><i></i></span><span class="pl">🎙 กดแล้วพูดอธิบายรูป</span></button>
+      <div class="live zh" id="picLive" style="margin-top:6px"></div>
+      <button class="btn sm ghost" id="picType" style="margin-top:6px">⌨️ พิมพ์แทน</button>
+    </div>
+    <div id="picOut"></div>
+  </section>
+
+  <section id="history" class="screen">
+    <div class="top"><button class="ib" id="btnHisBack">←</button><h1>ประวัติและคลังคำศัพท์</h1></div>
+    <div class="seg" style="margin-bottom:12px"><button class="sel" data-tab="h">ประวัติ</button><button data-tab="v">คลังคำศัพท์</button></div>
+    <div id="hisBody"></div>
+  </section>
+</div>
+
+<div class="sheet" id="sheetHint"><div class="in" id="hintIn"></div></div>
+<div class="sheet" id="sheetReview"><div class="in">
+  <h3><span>✏️ ตรวจก่อนส่ง</span><button class="ib" data-close>✕</button></h3>
+  <div class="muted" id="revMsg">ระบบฟังทั้งประโยคแล้วถอดเสียงให้ — แก้คำที่ผิดได้ก่อนส่ง</div>
+  <textarea id="revText" placeholder="พิมพ์ได้ทั้งจีน ไทย อังกฤษ เช่น 我喜欢热天，因为我喜欢 เหงื่อออก"></textarea>
+  <div class="revtools">
+    <button id="btnPatch" title="เลือกคำที่ผิดในช่องด้านบนก่อน แล้วกดเพื่อพูดคำใหม่แทน"><span class="wave"><i></i><i></i><i></i><i></i><i></i></span><span id="patchLab">🎯 พูดแก้เฉพาะส่วนที่เลือก</span></button>
+    <button id="btnClearRev">🗑 ล้างข้อความ</button>
+  </div>
+  <div class="muted" style="font-size:12px;margin-top:4px">วิธีแก้: ลากเลือกคำที่ผิด → กด 🎯 แล้วพูดคำใหม่ (หรือพิมพ์ทับ/ลบได้เลย) · ไม่เลือก = แทรกตรงเคอร์เซอร์</div>
+  <div id="revAudio" style="margin:8px 0"></div>
+  <div class="row" style="margin-top:10px"><button class="btn ghost" id="btnRedo">🎙 พูดใหม่ทั้งหมด</button><button class="btn" id="btnSend">ส่ง ➤</button></div>
+</div></div>
+<div class="sheet" id="sheetSettings"><div class="in" id="setIn"></div></div>
+<div class="sheet" id="sheetVocab"><div class="in" id="vocabIn"></div></div>
+<div class="sheet" id="sheetPaste"><div class="in" id="pasteIn"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ===================== Ni Hao Talk v8 — core (data, AI, analysis) ===================== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const hanziCount = s => ((s || '').match(/[\u4e00-\u9fff]/g) || []).length;
+const hasThai = s => /[\u0E00-\u0E7F]/.test(s || '');
+const hasLatin = s => /[A-Za-z]{2,}/.test(s || '');
+const stripP = s => (s || '').replace(/[，。！？、；：,.!?;:\s"'“”…]/g, '');
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('nht_' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('nht_' + k, JSON.stringify(v)); } catch (e) {} }
+};
+
+/* v8: two teachers only — one female voice, one male voice (auto-picked from the voices this browser has) */
+const PERSONAS = [
+  { id:'li', name:'李老师', py:'Lǐ lǎoshī', age:28, g:'f', city:'北京', th:'ครูหลี่ · ครูผู้หญิง (ปักกิ่ง)', color:'#7c9cff', hair:'#2b2b3a', tone:'young', lang:'zh-CN', pitch:1.0, rate:1.0 },
+  { id:'wang', name:'王老师', py:'Wáng lǎoshī', age:35, g:'m', city:'成都', th:'ครูหวัง · ครูผู้ชาย (เฉิงตู)', color:'#e0a35b', hair:'#262626', tone:'adult', lang:'zh-CN', pitch:1.0, rate:1.0 }
+];
+const L = (zh, py, th) => ({ zh, py, th });
+const CITY_TH = { 北京:'ปักกิ่ง', 杭州:'หางโจว', 成都:'เฉิงตู', 上海:'เซี่ยงไฮ้', 沈阳:'เสิ่นหยาง', 哈尔滨:'ฮาร์บิน', 西安:'ซีอาน', 郑州:'เจิ้งโจว', 南宁:'หนานหนิง', 苏州:'ซูโจว', 台北:'ไทเป', 台中:'ไถจง', 高雄:'เกาสง' };
+const CITY_PY = { 北京:'Běijīng', 杭州:'Hángzhōu', 成都:'Chéngdū', 上海:'Shànghǎi', 沈阳:'Shěnyáng', 哈尔滨:"Hā'ěrbīn", 西安:"Xī'ān", 郑州:'Zhèngzhōu', 南宁:'Nánníng', 苏州:'Sūzhōu', 台北:'Táiběi', 台中:'Táizhōng', 高雄:'Gāoxióng' };
+function openerFor(p) {
+  return L(`你好！我是${p.name}。今天我们一边聊天，一边学HSK三级、四级的新词。你想聊什么？什么话题都可以！`,
+    `Nǐ hǎo! Wǒ shì ${p.py}. Jīntiān wǒmen yìbiān liáotiān, yìbiān xué HSK sān jí, sì jí de xīn cí. Nǐ xiǎng liáo shénme? Shénme huàtí dōu kěyǐ!`,
+    `สวัสดี! ครูชื่อ${p.py} วันนี้เราจะคุยกันไปพร้อมกับเรียนคำศัพท์ใหม่ระดับ HSK 3–4 อยากคุยเรื่องอะไรดี? เรื่องอะไรก็ได้นะ!`);
+}
+/* Learner wants to stop talking? (checked locally, AI can also flag it) */
+const STOP_RE = /(不聊了|不想聊了|不说了|先这样吧|就聊到这|聊到这里|到此为止|拜拜|再见|下次再聊|我要走了|ไม่คุยแล้ว|พอแล้ว|เลิกคุย|จบแค่นี้|แค่นี้ก่อน|บ๊ายบาย|บายบาย|ลาก่อน|\bbye\b|goodbye|stop talking|that's all)/i;
+
+/* ---------- AI providers ---------- */
+/* v7: llama-3.3-70b-versatile + llama-3.1-8b-instant were shut down for free/developer Groq keys (16 Aug 2026).
+   Use the replacements Groq recommends, and auto-detect what the key can really use via /models. */
+const GROQ = { chat: 'https://api.groq.com/openai/v1/chat/completions', stt: 'https://api.groq.com/openai/v1/audio/transcriptions', list: 'https://api.groq.com/openai/v1/models',
+  models: ['openai/gpt-oss-120b', 'openai/gpt-oss-20b'], sttModels: ['whisper-large-v3', 'whisper-large-v3-turbo'],
+  prefer: ['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'moonshotai/kimi-k2-instruct-0905', 'llama-3.3-70b-versatile', 'llama-3.1-8b-instant'] };
+const FREE = { eps: ['https://text.pollinations.ai/openai', 'https://text.pollinations.ai/openai/chat/completions'], models: ['openai', 'openai-fast'] };
+const DEF = { cc: 2, rate: 1, srLang: 'zh-CN', review: true, record: true, theme: 'dark', saveHistory: true,
+  groqKey: '', useFree: false, groqModels: [], groqStt: [], openaiKey: '', custEp: '', custKey: '', custModel: '', brain: 'auto',
+  azKey: '', azRegion: 'southeastasia', tts: 'browser', stt: 'auto', shHz: true, shPy: true, shTh: true };
+const S = Object.assign({}, DEF, store.get('settings6', {}));
+const saveS = () => store.set('settings6', S);
+/* v8: Groq key embedded at the user's request (stored reversed+base64 only to stop simple bots that scan for "gsk_").
+   ⚠️ Anyone who opens this file / page source can still recover it. Keep the file private; revoke the key if it leaks. */
+const EMBED_GROQ = (() => { try { return atob('ZDRQSnNsaVd2dGtEN1AyV1paUUV4NFNkWUYzYnlkR1dmOG9jYkFQTWFpaVZ2UDBlWVF5T19rc2c=').split('').reverse().join(''); } catch (e) { return ''; } })();
+if (!S.customKey || !S.groqKey) { S.groqKey = EMBED_GROQ; S.customKey = false; S.groqModels = S.groqModels || []; }
+/* v7 migration: old v6 settings had Pollinations on → switch it off once */
+if (!S.v7) { S.useFree = false; S.v7 = true; saveS(); }
+/* v7: one-time private setup link  …/#groq=gsk_xxx  → key saved in THIS browser only, then removed from the URL.
+   The key is never written in the HTML / GitHub repo. */
+(function oneTimeKey() {
+  const m = (location.hash || '').match(/groq=(gsk_[A-Za-z0-9]+)/);
+  if (!m) return;
+  S.groqKey = m[1]; S.customKey = true; S.groqModels = []; S.groqStt = []; S.useFree = false; saveS();
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; }
+  window.__keyFromLink = true;
+})();
+const CC_MODES = [
+  { label: 'ปิด', desc: 'ไม่แสดงซับ ฝึกฟังล้วน ๆ', tag: '' },
+  { label: 'จีน', desc: 'ตัวอักษรจีนอย่างเดียว', tag: 'CC · 中文' },
+  { label: 'จีน+พินอิน', desc: 'ตัวจีน + พินอินด้านบน', tag: 'CC · 中文 + pinyin' },
+  { label: 'จีน+พินอิน+ไทย', desc: 'ตัวจีน + พินอิน + คำแปลไทย', tag: 'CC · 中文 + pinyin + ไทย' }
+];
+
+function parseJSONLoose(c) {
+  c = String(c || '').replace(/```(?:json)?/gi, '').replace(/<think>[\s\S]*?<\/think>/gi, '');
+  const a = c.indexOf('{'), b = c.lastIndexOf('}');
+  if (a < 0 || b < a) throw new Error('AI ไม่ได้ตอบเป็น JSON');
+  let t = c.slice(a, b + 1);
+  try { return JSON.parse(t); }
+  catch (e) { t = t.replace(/,\s*([}\]])/g, '$1').replace(/[\u201c\u201d]/g, '"'); return JSON.parse(t); }
+}
+function explainHttp(status, who) {
+  const free = who === 'free';
+  if (status === 402) return free ? 'HTTP 402 = AI ฟรีแบบไม่ใช้ key (Pollinations) ใช้โควตาหมด/ต้องจ่ายเงินแล้ว — ไม่ใช่เน็ตของคุณ · แก้: ใส่ Groq key ฟรีที่หน้าแรก' : 'HTTP 402 = บัญชี AI นี้ต้องเติมเงิน';
+  if ([500, 502, 503, 504, 520, 521, 522, 524].includes(status)) return `HTTP ${status} = เซิร์ฟเวอร์ AI ล่มชั่วคราว (ไม่ใช่เน็ตของคุณ)`;
+  if (status === 429) return 'HTTP 429 = ใช้ถี่เกินโควตาชั่วคราว';
+  if (status === 401 || status === 403) return `HTTP ${status} = API key ไม่ถูกต้อง/ไม่มีสิทธิ์`;
+  if (status === 400) return 'HTTP 400 = รูปแบบคำขอไม่ถูกต้อง';
+  if (status === 413) return 'HTTP 413 = ไฟล์เสียงยาวเกินไป';
+  if (status === 404) return 'HTTP 404 = ไม่พบโมเดลนี้ (ถูกยกเลิก/ไม่มีสิทธิ์ใช้)';
+  return `HTTP ${status}`;
+}
+
+/* Brain chain: Groq (if key) → custom/OpenAI (if key) → free Pollinations (if allowed). Fails over automatically. */
+const AI = {
+  stats: { ok: 0, fail: 0, lastErr: '', last: '' }, freeDead: false,
+  brains() {
+    const b = [];
+    if (S.groqKey) b.push({ id: 'groq', label: 'Groq', eps: [GROQ.chat], models: (Array.isArray(S.groqModels) && S.groqModels.length ? S.groqModels : GROQ.models), key: S.groqKey, json: true });
+    if (S.openaiKey) b.push({ id: 'openai', label: 'OpenAI', eps: ['https://api.openai.com/v1/chat/completions'], models: ['gpt-4o-mini'], key: S.openaiKey, json: true });
+    if (S.custEp && S.custModel) b.push({ id: 'custom', label: 'Custom', eps: [S.custEp], models: [S.custModel], key: S.custKey, json: false });
+    if (S.useFree && !this.freeDead) b.push({ id: 'free', label: 'AI ฟรี (Pollinations)', eps: FREE.eps, models: FREE.models, key: '', json: false });
+    if (S.brain !== 'auto') { const i = b.findIndex(x => x.id === S.brain); if (i > 0) b.unshift(...b.splice(i, 1)); }
+    return b;
+  },
+  ready() { return this.brains().length > 0; },
+  label() { const b = this.brains()[0]; return b ? b.label : 'ยังไม่มี AI'; },
+  async chat(messages, { temperature = 0.6, onWait, timeout = 40000 } = {}) {
+    if (!navigator.onLine) throw new Error('เครื่องไม่ได้ต่ออินเทอร์เน็ต');
+    const brains = this.brains();
+    if (!brains.length) throw new Error('ยังไม่ได้ตั้งค่า AI — ใส่ Groq key ฟรีที่หน้าแรก');
+    let firstErr = null, lastErr = null, waited = false;
+    for (const br of brains) {
+      lastErr = null;
+      let brainDone = false;
+      for (const ep of br.eps) {
+        if (brainDone) break;
+        let epDead = false;
+        for (const model of br.models) {
+          if (epDead || brainDone) break;
+          let useJson = br.json, extras = /gpt-oss/i.test(model), msgs = messages, tries = 0, r5 = false;
+          while (tries++ < 5) {
+            const body = { model, messages: msgs, temperature };
+            if (useJson) body.response_format = { type: 'json_object' };
+            if (extras) body.reasoning_effort = 'low';
+            if (br.id === 'free') { body.private = true; body.referrer = 'nihao-talk'; }
+            const headers = { 'Content-Type': 'application/json' };
+            if (br.key) headers.Authorization = 'Bearer ' + br.key;
+            let r;
+            try {
+              const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), timeout);
+              try { r = await fetch(ep, { method: 'POST', headers, body: JSON.stringify(body), signal: ctl.signal }); }
+              finally { clearTimeout(to); }
+            } catch (e) {
+              lastErr = new Error(e.name === 'AbortError' ? `${br.label}: ตอบช้าเกินกำหนด` : `${br.label}: เชื่อมต่อไม่ได้ (เครือข่าย/ไฟร์วอลล์บล็อกโดเมนนี้ — ลองเน็ตมือถือ)`);
+              if (e.name !== 'AbortError') epDead = true;
+              break;                                                   // next model / endpoint
+            }
+            if (r.ok) {
+              const txt = await r.text();
+              let content = txt;
+              try { const d = JSON.parse(txt); const m = d.choices && d.choices[0] && d.choices[0].message; content = (m && (m.content || m.reasoning_content || m.reasoning)) || txt; } catch (e) {}
+              try { const out = parseJSONLoose(content); this.stats.ok++; this.stats.last = `${br.label} · ${model}`; return out; }
+              catch (e) { lastErr = new Error(`${br.label}: ${e.message}`); if (msgs === messages) { msgs = messages.concat([{ role: 'user', content: 'Return ONLY the JSON object, nothing else.' }]); continue; } break; }
+            }
+            const detail = await errDetail(r);
+            const msg = `${br.label} (${model}): ${explainHttp(r.status, br.id)}${detail ? ' — ' + detail : ''}`;
+            lastErr = new Error(msg);
+            if (r.status === 402) { if (br.id === 'free') this.freeDead = true; brainDone = true; break; }
+            if (r.status === 401 || r.status === 403) { brainDone = true; break; }   // bad key → no point trying other models
+            if (r.status === 429) {
+              if (!waited) { waited = true; onWait && onWait(6); await sleep(6000); continue; }
+              break;                                                    // try next model
+            }
+            if (r.status === 400 && (useJson || extras) && !/decommission|not exist|not found|does not exist|model_not_found/i.test(detail)) { useJson = false; extras = false; continue; }
+            if (r.status >= 500 && !r5) { r5 = true; await sleep(1200); continue; }
+            break;                                                      // 400/404 model gone, other errors → next model
+          }
+        }
+      }
+      if (lastErr && !firstErr) firstErr = lastErr;                     // keep the FIRST brain's error (Groq) visible
+    }
+    const err = firstErr || lastErr || new Error('AI ไม่ตอบ');
+    this.stats.fail++; this.stats.lastErr = err.message;
+    throw err;
+  },
+  sttReady() { return !!(S.groqKey || S.openaiKey); },
+  /* Whole-utterance transcription. lang=null → auto-detect (handles Chinese / Thai / English) */
+  async transcribe(blob, lang) {
+    const groq = !!S.groqKey;
+    const key = groq ? S.groqKey : S.openaiKey;
+    if (!key) throw new Error('ยังไม่ได้ใส่ Groq key');
+    const url = groq ? GROQ.stt : 'https://api.openai.com/v1/audio/transcriptions';
+    const models = groq ? (Array.isArray(S.groqStt) && S.groqStt.length ? S.groqStt : GROQ.sttModels) : ['whisper-1'];
+    const t = blob.type || '';
+    const fname = 'speech.' + (t.includes('ogg') ? 'ogg' : t.includes('mp4') || t.includes('aac') ? 'm4a' : 'webm');
+    let lastErr = null;
+    for (const model of models) {
+      const fd = new FormData();
+      fd.append('file', blob, fname);
+      fd.append('model', model);
+      fd.append('temperature', '0');
+      if (lang) fd.append('language', lang.slice(0, 2));
+      fd.append('prompt', lang && lang.startsWith('th') ? 'ข้อความภาษาไทย อาจมีคำภาษาจีนหรืออังกฤษปน'
+        : '这是一个泰国学生在练习说中文的对话，可能夹杂泰语和英语单词，例如 ฉัน、เหงื่อ、OK。中文请用简体字。');
+      let r;
+      try { r = await fetch(url, { method: 'POST', headers: { Authorization: 'Bearer ' + key }, body: fd }); }
+      catch (e) { throw new Error('เชื่อมต่อบริการถอดเสียงไม่ได้ (เครือข่ายอาจบล็อก api.groq.com)'); }
+      if (r.ok) return ((await r.json()).text || '').trim();
+      const detail = await errDetail(r);
+      lastErr = new Error(`ถอดเสียง (${model}): ${explainHttp(r.status)}${detail ? ' — ' + detail : ''}`);
+      if (r.status === 401 || r.status === 403 || r.status === 413) break;
+    }
+    throw lastErr || new Error('ถอดเสียงไม่สำเร็จ');
+  }
+};
+/* read a short, safe error message from an API response (never includes the key) */
+async function errDetail(r) {
+  try { const t = await r.text(); let m = t; try { const j = JSON.parse(t); m = (j.error && (j.error.message || j.error.code)) || j.message || t; } catch (e) {} return String(m).replace(/gsk_[A-Za-z0-9]+/g, 'gsk_***').replace(/\s+/g, ' ').slice(0, 160); }
+  catch (e) { return ''; }
+}
+/* ask Groq which models this key can use, pick the best chat + speech models */
+async function detectGroqModels(key) {
+  let r;
+    try { r = await fetch(GROQ.list, { headers: { Authorization: 'Bearer ' + key }, cache: 'no-store' }); }
+  catch (e) { const er = new Error('net'); er.net = true; throw er; }
+  if (!r.ok) { const d = await errDetail(r); throw new Error(explainHttp(r.status) + (d ? ' — ' + d : '')); }
+  const j = await r.json();
+  const ids = (j.data || []).filter(m => m && m.id && m.active !== false).map(m => m.id);
+  const chat = GROQ.prefer.filter(id => ids.includes(id));
+  if (!chat.length) chat.push(...ids.filter(id => !/whisper|tts|guard|orpheus|playai|distil|compound|safeguard/i.test(id)).slice(0, 2));
+  const stt = GROQ.sttModels.filter(id => ids.includes(id));
+  return { chat: chat.slice(0, 3), stt: stt.length ? stt : GROQ.sttModels.slice(), all: ids };
+}
+AI.conn = { state: 'checking' };
+const ANALYSIS_SCHEMA = `"analysis":{
+ "meaning_th":"สิ่งที่ผู้เรียนพยายามจะสื่อ แปลเป็นภาษาไทยให้เป็นธรรมชาติ (ตีความจากบริบท แม้ประโยคจะผิด/ขาด/ถอดเสียงเพี้ยน)",
+ "answered":true,
+ "natural_zh":"ประโยคภาษาจีนที่คนจีนพูดจริงเพื่อสื่อความหมายเดียวกันนี้ (เรียบเรียงใหม่ให้เป็นธรรมชาติ)",
+ "natural_py":"pinyin with tone marks","natural_th":"แปลไทยของ natural_zh",
+ "segments":[{"t":"ข้อความต้นฉบับของผู้เรียนตามลำดับ ครอบคลุมทั้งหมด","k":"ok|wrong|unclear|filler|repeat|foreign","fix":"คำจีนที่ถูก (ถ้า k=wrong/unclear/foreign)","why_th":"เหตุผลสั้นๆ ภาษาไทย"}],
+ "missing":[{"zh":"คำที่ผู้เรียนขาด/นึกไม่ออก","py":"","th":"","why_th":""}],
+ "score":0,"status":"good|ok|wrong","comment_th":"สรุป 1 ประโยคว่าควรปรับอะไร"}`;
+const TEACHER_RULES = `TEACHER (silent) — analyse the learner's LAST message honestly:
+- It came from speech recognition (the learner already reviewed it), so it may still contain hesitations (呃 嗯 啊), restarts, repeated words, mis-heard similar-sounding words, and Thai/English words when they forgot the Chinese.
+- First understand what they MEANT (use the conversation context), translate that meaning to Thai (meaning_th).
+- natural_zh: how a native Chinese speaker would actually say that meaning in conversation. Rewrite freely for naturalness; keep their meaning.
+- segments: split the learner's ORIGINAL text in order so that joining every "t" reproduces it (ignore punctuation). k="ok" only if correct AND natural; "wrong" = wrong word/grammar/order (give fix); "unclear" = probably mis-heard (give likely intended word in fix); "filler"/"repeat" = hesitation or restart; "foreign" = Thai/English word (fix = Chinese word).
+- missing: words they needed but did not say/know (e.g. a Thai word they used).
+- score 0-100: 90+ only if natural, complete and fits the conversation. Do NOT praise a sentence just because it looks grammatical.
+- All explanations in Thai.`;
+function sysTurn(p, wantsEnd, target, cands) {
+  return `You are ${p.name}, a friendly ${p.g === 'f' ? 'female' : 'male'} Mandarin TEACHER from ${p.city}, video-chatting 1-on-1 with a Thai learner (about HSK 3, aiming for HSK 4). You are a real conversation partner AND an active teacher — never just ask questions and leave the learner talking alone.
+EACH REPLY (reply_zh) — casual spoken simplified Chinese at HSK 3-4 level, max 4 short sentences (about 90 characters), in this order:
+1. React to / answer what the learner said. If they asked something, answer with 1 accurate fact (if unsure, say so; politics: neutral).
+2. ${target ? `The learner was asked to make a sentence with 「${target.h}」 (${target.t}). If they used it correctly, praise them briefly; if wrong or missing, give one short correct example with 「${target.h}」.` : 'No word is being practised yet.'}
+3. If they used Thai/English words, teach the Chinese word naturally: 你可以说「……」.
+4. Teach ONE new word: choose from this HSK 3-4 list the word that best fits the current topic: ${cands.join('、')}. Introduce it naturally (e.g. 教你一个新词：「安排」……) and end with ONE short task asking the learner to answer / make a sentence with that word about the current topic.
+The learner may change topic any time — follow the new topic. Never repeat a question they already answered. If they say they never did something / don't know, move on.
+If the learner wants to stop / say goodbye${wantsEnd ? ' (THEY JUST DID)' : ''}: answer briefly, warmly say goodbye, no task, "end": true, "teach": null.
+${TEACHER_RULES}
+Return ONLY this JSON:
+{"reply_zh":"","reply_py":"pinyin with tone marks","reply_th":"Thai translation","end":false,
+"check":{"target":"${target ? target.h : ''}","used":false,"ok":false,"feedback_th":"ผลการใช้คำเป้าหมาย 1 ประโยค (ว่างถ้าไม่มีคำเป้าหมาย)"},
+"teach":{"h":"the new word","p":"pinyin","t":"ความหมายภาษาไทย","pos_th":"ชนิดคำ","ex_zh":"example sentence about the current topic","ex_py":"","ex_th":"","task_th":"โจทย์ภาษาไทย: ให้แต่งประโยคด้วยคำนี้เกี่ยวกับเรื่องที่คุยอยู่","task_zh":"same task in Chinese"},
+${ANALYSIS_SCHEMA},
+"vocab":[{"h":"useful word from this exchange (esp. one they lacked)","p":"pinyin","t":"Thai","why_th":"ทำไมควรรู้"}]}`;
+}
+function normTeach(t) {
+  if (!t || !t.h) return null;
+  const h = String(t.h).trim();
+  return { h, p: t.p || '', t: t.t || '', pos: t.pos_th || '', ex_zh: t.ex_zh || '', ex_py: t.ex_py || '', ex_th: t.ex_th || '', task_th: t.task_th || '', task_zh: t.task_zh || '', hsk: hskLevel(h) || '3–4' };
+}
+function renderTeach(tw) {
+  const el = $('#teach'); if (!el) return;
+  if (!tw) { el.innerHTML = ''; return; }
+  el.innerHTML = `<div class="teach ${S.teachMin ? 'min' : ''}"><div class="tt"><span>📘 คำใหม่จากครู <span class="hsk">HSK ${esc(tw.hsk)}</span></span><button type="button" id="teachTog">${S.teachMin ? 'ขยาย ▾' : 'ย่อ ▴'}</button></div>
+    <div class="tw"><span class="h">${esc(tw.h)}</span><span class="pyb">${esc(tw.p)}</span> = <b>${esc(tw.t)}</b> ${tw.pos ? `<span class="muted">(${esc(tw.pos)})</span>` : ''}</div>
+    <div class="more">${tw.ex_zh ? `<div class="zh" style="font-size:16px">${esc(tw.ex_zh)}</div><div class="pyb">${esc(tw.ex_py)}</div><div class="thb">${esc(tw.ex_th)}</div>` : ''}
+    <div class="acc"><button type="button" data-say="${esc(tw.h)}">▶ คำ</button>${tw.ex_zh ? `<button type="button" data-say="${esc(tw.ex_zh)}">▶ ประโยคตัวอย่าง</button>` : ''}<button type="button" data-vocab="${esc(tw.h)}" data-p="${esc(tw.p)}" data-t="${esc(tw.t)}">🎙 ฝึกคำนี้</button></div></div>
+    ${tw.task_th ? `<div class="task">🎯 ${esc(tw.task_th)}</div>` : ''}</div>`;
+  $('#teachTog').onclick = () => { S.teachMin = !S.teachMin; saveS(); renderTeach(tw); };
+}
+const SYS_ANALYSE = `${TEACHER_RULES}
+Return ONLY JSON: {"turns":[{"i":0, ${ANALYSIS_SCHEMA}, "vocab":[{"h":"","p":"","t":"","why_th":""}]}]}`;
+const SYS_SUMMARY = `You are a Mandarin teacher for a Thai learner. From the whole conversation below, write the session summary in Thai.
+- strengths: 2-3 concrete things they did well.
+- improve: 3 concrete, specific things to practise next (patterns they got wrong, with a short Chinese example).
+- vocab: 6-12 words/phrases that were USEFUL IN THIS CONVERSATION — especially words they didn't know (said in Thai/English, missing, or wrong) and key words for the topics they chose. Not generic textbook lists.
+Return ONLY JSON: {"strengths":[""],"improve":[""],"vocab":[{"h":"汉字","p":"pinyin","t":"ไทย","why_th":"ใช้ตอนไหน/ทำไมควรรู้"}]}`;
+const SYS_VOCAB = `You are a Mandarin teacher for Thai learners. For the given Chinese word, return common, natural usage.
+Return ONLY JSON: {"p":"pinyin","t":"Thai meaning","note_th":"วิธีใช้/ข้อควรระวัง สั้นๆ","ex":[{"zh":"","py":"","th":""},{"zh":"","py":"","th":""}],"ask":{"zh":"a natural question that invites the learner to answer using this word","py":"","th":""}}`;
+const SYS_GRADE = `${TEACHER_RULES}
+The learner is practising a target word. Also say whether they used the target word correctly ("used": true/false, "use_ok": true/false).
+Return ONLY JSON: {"used":true,"use_ok":true, ${ANALYSIS_SCHEMA}}`;
+
+function normAnalysis(a, text) {
+  if (!a || typeof a !== 'object') return null;
+  const segs = Array.isArray(a.segments) ? a.segments.filter(s => s && s.t).map(s => ({ t: String(s.t), k: ['ok', 'wrong', 'unclear', 'filler', 'repeat', 'foreign'].includes(s.k) ? s.k : 'ok', fix: s.fix || '', why: s.why_th || '' })) : [];
+  let score = Math.max(0, Math.min(100, Math.round(+a.score || 0)));
+  let status = ['good', 'ok', 'wrong'].includes(a.status) ? a.status : (score >= 85 ? 'good' : score >= 60 ? 'ok' : 'wrong');
+  const bad = segs.some(s => s.k === 'wrong' || s.k === 'unclear' || s.k === 'foreign');
+  if (status === 'good' && (bad || a.answered === false || score < 85)) status = 'ok';
+  const natural = a.natural_zh ? { zh: a.natural_zh, py: a.natural_py || '', th: a.natural_th || '' } : null;
+  return { meaning: a.meaning_th || '', answered: a.answered !== false, natural, segs, missing: Array.isArray(a.missing) ? a.missing.filter(m => m && m.zh) : [], score, status, comment: a.comment_th || '', text };
+}
+function diffChars(a, b) {
+  const A = [...a], B = [...b], n = A.length, m = B.length;
+  const dp = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) dp[i][j] = A[i] === B[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+  const ops = []; let i = 0, j = 0;
+  const push = (k, c) => { const l = ops[ops.length - 1]; if (l && l.k === k) l.t += c; else ops.push({ k, t: c }); };
+  while (i < n && j < m) { if (A[i] === B[j]) { push('eq', A[i]); i++; j++; } else if (dp[i + 1][j] >= dp[i][j + 1]) { push('del', A[i]); i++; } else { push('ins', B[j]); j++; } }
+  while (i < n) push('del', A[i++]); while (j < m) push('ins', B[j++]);
+  return { ops, lcs: dp[0][0] };
+}
+function compareShadow(target, said) {
+  const t = stripP(target), s = stripP((said || '').replace(/[呃额嗯]/g, ''));
+  if (!s) return { score: 0, ops: [{ k: 'del', t }] };
+  const { ops, lcs } = diffChars(t, s);
+  return { score: Math.round(100 * (0.7 * lcs / Math.max(1, [...t].length) + 0.3 * lcs / Math.max(1, [...s].length))), ops };
+}
+
+/* ===================== Ni Hao Talk v6 — UI, audio, session ===================== */
+let selPersona = 'random';
+function toast(msg, ms = 2800) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), ms); }
+function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); window.scrollTo(0, 0); }
+function openSheet(id) { $('#' + id).classList.add('on'); }
+function closeSheet(id) { $('#' + id).classList.remove('on'); if (id === 'sheetVocab') Practice.abort(); if (id === 'sheetReview') Review.abort(); }
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-close]'); if (c) { const sh = c.closest('.sheet'); if (sh) closeSheet(sh.id); }
+  else if (e.target.classList.contains('sheet') && e.target.id !== 'sheetReview') closeSheet(e.target.id);
+  if (!e.target.closest('#ccMenu') && !e.target.closest('#btnCC')) $('#ccMenu').classList.remove('on');
+});
+
+/* ======================= Audio memory (RAM only, auto-deleted) ======================= */
+const AudioStore = {
+  urls: new Set(),
+  add(blob) { const u = URL.createObjectURL(blob); this.urls.add(u); return u; },
+  clear() { this.urls.forEach(u => { try { URL.revokeObjectURL(u); } catch (e) {} }); this.urls.clear(); }
+};
+window.addEventListener('pagehide', () => AudioStore.clear());
+
+/* ======================= TTS ======================= */
+const FEMALE_RE = /(xiaoxiao|xiaoyi|xiaobei|xiaoni|xiaohan|xiaomeng|xiaomo|xiaorui|xiaoshuang|xiaoxuan|xiaoyan|xiaoyou|xiaozhen|xiaochen|xiaoqiu|hsiaochen|hsiaoyu|huihui|yaoyao|hanhan|tingting|meijia|sinji|lili|female|女)/;
+const MALE_RE = /(yun[a-z]*|kangkang|zhiwei|\bmale\b|男)/;
+const F_PREF = ['xiaoxiao', 'xiaoyi', 'hsiaochen', 'hsiaoyu', 'xiaobei', 'xiaoni', 'huihui', 'yaoyao', 'tingting', 'meijia', 'google'];
+const M_PREF = ['yunxi', 'yunjian', 'yunyang', 'yunjhe', 'yunye', 'yunze', 'kangkang', 'zhiwei', 'yunxia'];
+const TTS = {
+  ok: 'speechSynthesis' in window, voices: [], assign: {}, tok: 0, live: [], audio: null, cool: {}, warned: false,
+  isNatural(v) { return !!v && /(natural|online|neural)/i.test(v.name); },
+  azure() { return false; },
+  load() {
+    if (!this.ok) return;
+    this.voices = speechSynthesis.getVoices().filter(v => /^(zh|cmn)/i.test(v.lang) && !/(HK|yue|Canton|粤)/i.test(v.lang + v.name));
+    this.assignVoices();
+  },
+  nm(v) { return (v.name + ' ' + (v.voiceURI || '') + ' ' + v.lang).toLowerCase(); },
+  isMale(v) { const n = this.nm(v); return !FEMALE_RE.test(n) && MALE_RE.test(n); },
+  score(v, pref) { const n = this.nm(v); const i = pref.findIndex(k => n.includes(k)); return (i >= 0 ? 100 - i * 5 : 0) + (this.isNatural(v) ? 30 : 0) + (/zh[-_]cn/i.test(v.lang) ? 10 : 0); },
+  pick(g) {
+    const want = g === 'm' ? S.voiceM : S.voiceF;
+    if (want) { const v = this.voices.find(x => x.name === want); if (v) return { v, sim: (g === 'm') !== this.isMale(v) }; }
+    const pref = g === 'm' ? M_PREF : F_PREF;
+    const pool = this.voices.filter(v => (g === 'm') === this.isMale(v)).sort((a, b) => this.score(b, pref) - this.score(a, pref));
+    if (pool[0]) return { v: pool[0], sim: false };
+    const any = this.voices.slice().sort((a, b) => this.score(b, F_PREF) - this.score(a, F_PREF))[0];
+    return any ? { v: any, sim: true } : null;                     // no voice of that gender → use what exists and shift the pitch
+  },
+  assignVoices() { this.assign = {}; for (const p of PERSONAS) this.assign[p.id] = this.pick(p.g); },
+  voiceFor(p) { const a = this.assign[p.id]; return a ? a.v : null; },
+  sim(p) { const a = this.assign[p.id]; return !!(a && a.sim); },
+  exact() { return true; }, genderOk() { return true; },
+  localFor(p) {
+    const loc = this.voices.filter(v => !this.isNatural(v));
+    return loc.find(v => (p.g === 'm') === this.isMale(v)) || loc[0] || null;
+  },
+  short(name) { return String(name || '').replace(/^Microsoft\s+/, '').replace(/\s*Online\s*\(Natural\)/i, ' ✨').replace(/\s*-\s*Chinese.*$/i, '').replace(/[()]/g, '').trim(); },
+  label(p) {
+    const v = this.voiceFor(p); if (!v) return this.ok ? 'เสียงเริ่มต้นของเบราว์เซอร์' : 'เบราว์เซอร์นี้ไม่มีเสียงพูด';
+    return this.short(v.name) + (this.sim(p) ? (p.g === 'm' ? ' · ปรับโทนเป็นเสียงชาย' : ' · ปรับโทนเป็นเสียงหญิง') : '');
+  },
+  maleCount() { return this.voices.filter(v => this.isMale(v)).length; },
+  femaleCount() { return this.voices.filter(v => !this.isMale(v)).length; },
+  chunks(text) {
+    const parts = (text || '').match(/[^。！？!?；;]+[。！？!?；;]*/g) || [text];
+    const out = [];
+    parts.forEach(p => { if (p.length <= 46) out.push(p); else { let cur = ''; p.split(/(?<=[，,、])/).forEach(s => { if ((cur + s).length > 40 && cur) { out.push(cur); cur = s; } else cur += s; }); if (cur) out.push(cur); } });
+    return out.map(s => s.trim()).filter(s => /[\u4e00-\u9fffA-Za-z0-9]/.test(s));
+  },
+  async speak(text, p, { rate = 1, onStart, onProgress } = {}) {
+    const my = ++this.tok;
+    if (!text) return;
+    p = p || PERSONAS[0];
+    if (!this.voices.length) this.load();
+    if (!this.ok) { onStart && onStart(); await sleep(1000 + text.length * 200); return; }
+    speechSynthesis.cancel(); await sleep(150);
+    let offset = 0, started = false;
+    for (const ch of this.chunks(text)) {
+      if (my !== this.tok) return;
+      const at = text.indexOf(ch, offset); const base = at >= 0 ? at : offset;
+      await this.speakChunk(ch, p, rate, () => { if (!started) { started = true; onStart && onStart(); } }, i => onProgress && onProgress(base + i), my, 0);
+      offset = base + ch.length; onProgress && onProgress(offset);
+      if (my !== this.tok) return;
+      await sleep(120);
+    }
+  },
+  speakChunk(chunk, p, rate, onStart, onB, my, attempt) {
+    return new Promise(res => {
+      let v = this.voiceFor(p);
+      if (v && this.isNatural(v) && (attempt >= 2 || (this.cool[v.name] || 0) > Date.now())) v = this.localFor(p) || v;
+      const u = new SpeechSynthesisUtterance(chunk);
+      this.live.push(u); if (this.live.length > 40) this.live.shift();
+      if (v) { try { u.voice = v; } catch (x) {} u.lang = v.lang; } else u.lang = p.lang;
+      const nat = this.isNatural(v);
+      const gOk = v ? (p.g === 'm') === this.isMale(v) : true;
+      u.pitch = gOk ? (nat ? 1 : p.pitch) : (p.g === 'm' ? 0.7 : 1.25);
+      u.rate = Math.max(0.6, Math.min(1.45, (p.rate || 1) * rate * S.rate));
+      let done = false;
+      const est = 1500 + [...chunk].length * 300 / u.rate;
+      const fin = () => { if (done) return; done = true; clearTimeout(guard); res(); };
+      const guard = setTimeout(fin, est * 2.2 + 3000);
+      u.onstart = () => onStart && onStart();
+      u.onboundary = e => onB && onB(e.charIndex || 0);
+      u.onend = fin;
+      u.onerror = async e => {
+        const err = (e && e.error) || '';
+        if (done || my !== this.tok || /interrupted|canceled/.test(err)) return fin();
+        done = true; clearTimeout(guard);
+        if (nat && attempt < 2) {
+          if (attempt === 1) { this.cool[v.name] = Date.now() + 30000; if (!this.warned) { this.warned = true; toast('เสียง Natural โหลดไม่ทัน (เน็ต/เครือข่ายบริษัท) — ใช้เสียงในเครื่องชั่วคราว 30 วินาที'); } }
+          else await sleep(450);
+          await this.speakChunk(chunk, p, rate, onStart, onB, my, attempt + 1);
+        }
+        res();
+      };
+      try { speechSynthesis.speak(u); } catch (x) { fin(); }
+    });
+  },
+  stop() { this.tok++; if (this.ok) speechSynthesis.cancel(); if (this.audio) { try { this.audio.pause(); } catch (e) {} this.audio = null; } }
+};
+if (TTS.ok) { TTS.load(); speechSynthesis.onvoiceschanged = () => { TTS.load(); if ($('#home').classList.contains('on')) renderHome(); }; }
+
+function accentPersonas(n = 2) { return PERSONAS.slice(0, Math.max(1, n)); }
+function accentBar(text) {
+  if (!text) return '';
+  const t = esc(text);
+  return `<div class="acc">${PERSONAS.map(p => `<button type="button" data-acc="${t}" data-p="${p.id}" title="${esc(TTS.label(p))}">▶ ${p.g === 'f' ? '👩 เสียงหญิง' : '👨 เสียงชาย'}</button>`).join('')}<button type="button" data-acc="${t}" data-p="${PERSONAS[0].id}" data-rate="0.7">🐢 ฟังช้า</button></div>`;
+}
+document.addEventListener('click', async e => {
+  const a = e.target.closest('[data-acc]');
+  if (a) { document.querySelectorAll('.acc .playing').forEach(x => x.classList.remove('playing')); a.classList.add('playing'); await TTS.speak(a.dataset.acc, PERSONAS.find(x => x.id === a.dataset.p), { rate: +(a.dataset.rate || 1) }); a.classList.remove('playing'); return; }
+  const all = e.target.closest('[data-accall]');
+  if (all) { let expect = null; for (const b of all.parentElement.querySelectorAll('[data-acc]')) { if (expect !== null && TTS.tok !== expect) break; b.classList.add('playing'); await TTS.speak(b.dataset.acc, PERSONAS.find(x => x.id === b.dataset.p)); b.classList.remove('playing'); expect = TTS.tok; await sleep(300); } return; }
+  const s = e.target.closest('[data-say]'); if (s) TTS.speak(s.dataset.say, sess ? sess.persona : accentPersonas(1)[0], { rate: 0.9 });
+});
+
+/* ======================= Mic ======================= */
+/* Mode "whisper": record the WHOLE utterance, then transcribe it in one go (auto-detects Chinese/Thai/English, uses context).
+   Mode "browser": live browser speech recognition (one language at a time). */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const Mic = {
+  stream: null, rec: null, mr: null, chunks: [], finals: '', interim: '', active: false, lastErr: null, ac: null, an: null, srDone: null,
+  netRetries: 0, srBroken: false, usedWhisper: false, t0: 0, timer: null,
+  mode() { if (S.stt === 'browser' && SR) return 'browser'; if (AI.sttReady()) return 'whisper'; return SR ? 'browser' : 'none'; },
+  async ensureStream() {
+    if (this.stream && this.stream.getTracks().some(t => t.readyState === 'live')) return this.stream;
+    this.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+    this.an = null; return this.stream;
+  },
+  async begin(lang, onLive) {
+    if (this.active) this.cancel();
+    this.finals = ''; this.interim = ''; this.chunks = []; this.lastErr = null; this.lang = lang; this.netRetries = 0; this.usedWhisper = false; this.onLive = onLive;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('mic-fail');
+    try { await this.ensureStream(); } catch (e) { throw new Error(e && e.name === 'NotAllowedError' ? 'mic-denied' : 'mic-fail'); }
+    this.active = true; this.curMode = this.mode();
+    if (window.MediaRecorder) {
+      try { this.mr = new MediaRecorder(this.stream); this.mr.ondataavailable = ev => ev.data.size && this.chunks.push(ev.data); this.mr.start(250); } catch (e) { this.mr = null; }
+    }
+    if (this.curMode === 'browser' && !(this.srBroken && AI.sttReady())) this.startSR(lang || S.srLang);
+    else if (this.curMode === 'browser') this.curMode = 'whisper';
+    if (this.curMode === 'whisper') {
+      this.t0 = Date.now(); clearInterval(this.timer);
+      const tick = () => { const s = Math.round((Date.now() - this.t0) / 1000); onLive && onLive(`🔴 กำลังอัด ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} — พูดให้จบทั้งประโยค แล้วกด ■ ระบบจะถอดเสียงทีเดียว`); };
+      tick(); this.timer = setInterval(tick, 500);
+    }
+    this.meter();
+  },
+  startSR(lang) {
+    const r = new SR(); this.rec = r;
+    r.lang = lang; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
+    const base = this.finals;
+    r.onresult = e => {
+      let fin = '', int = '';
+      for (let i = 0; i < e.results.length; i++) { const t = e.results[i][0].transcript; if (e.results[i].isFinal) fin += t; else int += t; }
+      this.finals = base + fin; this.interim = int; this.netRetries = 0;
+      this.onLive && this.onLive(this.text());
+    };
+    r.onerror = e => { this.lastErr = e.error; if (e.error === 'network') { this.netRetries++; this.onLive && this.onLive(`⚠️ บริการถอดเสียงของเบราว์เซอร์สะดุด (network) กำลังต่อใหม่… ${this.netRetries}/3`); } };
+    r.onend = () => {
+      if (this.rec !== r) return;
+      const hard = this.lastErr === 'not-allowed' || this.lastErr === 'service-not-allowed' || (this.lastErr === 'network' && this.netRetries >= 3);
+      if (this.active && !hard) { this.finals += this.interim; this.interim = ''; setTimeout(() => { if (this.active && this.rec === r) { try { this.startSR(lang); } catch (x) {} } }, this.lastErr === 'network' ? 500 : 0); return; }
+      if (this.lastErr === 'network' && this.netRetries >= 3) this.srBroken = true;
+      this.rec = null; if (this.srDone) { const f = this.srDone; this.srDone = null; f(); }
+    };
+    try { r.start(); } catch (e) { this.lastErr = 'start-failed'; }
+  },
+  text() { return (this.finals + this.interim).replace(/\s+/g, ' ').trim(); },
+  async end() {
+    this.active = false; clearInterval(this.timer);
+    if (this.rec) { await new Promise(res => { this.srDone = res; try { this.rec.stop(); } catch (e) { res(); } setTimeout(res, 3000); }); }
+    this.rec = null; this.srDone = null;
+    let audioUrl = null, blob = null;
+    if (this.mr && this.mr.state !== 'inactive') { await new Promise(r => { this.mr.onstop = r; try { this.mr.stop(); } catch (e) { r(); } setTimeout(r, 1500); }); }
+    if (this.chunks.length) { blob = new Blob(this.chunks, { type: (this.mr && this.mr.mimeType) || 'audio/webm' }); if (S.record) audioUrl = AudioStore.add(blob); }
+    this.mr = null; this.chunks = [];
+    let t = this.text();
+    const browserFailed = !t || (this.lastErr && !['no-speech', 'aborted'].includes(this.lastErr) && !hanziCount(t) && !hasThai(t));
+    if (blob && AI.sttReady() && (this.curMode === 'whisper' || browserFailed)) {
+      if (blob.size < 1500) { this.lastErr = 'no-speech'; return { text: '', audioUrl }; }
+      try { this.onLive && this.onLive('⏳ กำลังถอดเสียงทั้งประโยค…'); t = await AI.transcribe(blob, this.lang); this.usedWhisper = true; this.lastErr = (t || '').trim() ? null : 'no-speech'; }
+      catch (e) { this.lastErr = 'whisper'; this.whisperErr = e.message; }
+    }
+    t = (t || '').trim();
+    if (!hasThai(t) && !hasLatin(t)) t = t.replace(/\s+/g, '');
+    return { text: t, audioUrl };
+  },
+  cancel() { this.active = false; clearInterval(this.timer); if (this.rec) { const r = this.rec; this.rec = null; try { r.abort(); } catch (e) {} } try { this.mr && this.mr.state !== 'inactive' && this.mr.stop(); } catch (e) {} this.mr = null; this.chunks = []; },
+  meter() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC || !this.stream) return;
+      this.ac = this.ac || new AC(); if (this.ac.state === 'suspended') this.ac.resume();
+      if (!this.an) { const src = this.ac.createMediaStreamSource(this.stream); this.an = this.ac.createAnalyser(); this.an.fftSize = 256; src.connect(this.an); }
+      const d = new Uint8Array(this.an.frequencyBinCount);
+      const loop = () => { if (!this.active) return; this.an.getByteTimeDomainData(d); let m = 0; for (const x of d) m = Math.max(m, Math.abs(x - 128));
+        document.querySelectorAll('.rec .wave i').forEach((b, i) => b.style.height = Math.max(4, Math.min(22, m * (0.25 + ((i * 7) % 5) / 8))) + 'px'); requestAnimationFrame(loop); };
+      loop();
+    } catch (e) {}
+  }
+};
+function micError(e) {
+  if (e.message === 'mic-denied') toast(location.protocol === 'file:' ? 'เบราว์เซอร์บล็อกไมค์ — เพราะเปิดจากไฟล์ในเครื่อง (ดูวิธีโฮสต์ GitHub Pages)' : 'ไม่ได้รับสิทธิ์ไมค์ — กด 🔒 ที่แถบที่อยู่ → Microphone → Allow', 5000);
+  else toast('เปิดไมค์ไม่ได้ ลองตรวจสอบอุปกรณ์', 4000);
+}
+function sttProblem() {
+  const e = Mic.lastErr; if (!e || e === 'aborted') return '';
+  if (e === 'no-speech') return 'ไม่ได้ยินเสียง ลองพูดใกล้ไมค์ขึ้น';
+  if (e === 'whisper') return 'ถอดเสียงไม่สำเร็จ: ' + (Mic.whisperErr || '') + ' — พิมพ์แทนได้';
+  if (e === 'network') return 'ถอดเสียงไม่ได้ (error: network) — เบราว์เซอร์ต่อเซิร์ฟเวอร์ถอดเสียงของ Microsoft/Google ไม่ได้ (มักเกิดกับ Wi-Fi บริษัท/VPN) · ใส่ Groq key ฟรีที่หน้าแรก แอปจะใช้ Whisper แทน';
+  return { 'not-allowed': 'ไมค์ถูกบล็อก', 'service-not-allowed': 'เบราว์เซอร์ไม่อนุญาตการถอดเสียง', 'audio-capture': 'ไมค์ถูกโปรแกรมอื่นใช้อยู่' }[e] || '';
+}
+
+/* ======================= Avatar ======================= */
+function avatarSVG(p) {
+  const skin = ['#f3c9a8', '#eebd99', '#f6d2b5', '#e9b48f'][p.id.length % 4];
+  const h = p.hair, f = p.g === 'f', old = p.tone === 'elder', kid = p.tone === 'kid';
+  const hairBack = f ? (old ? `<circle cx="100" cy="42" r="20" fill="${h}"/>` : `<path d="M44 92 Q40 170 62 178 L138 178 Q160 170 156 92 Z" fill="${h}"/>`) : '';
+  const hairTop = f ? `<path d="M50 96 Q52 40 100 38 Q150 40 150 96 Q132 66 100 64 Q70 64 50 96Z" fill="${h}"/>`
+    : kid ? `<path d="M54 90 Q56 44 100 42 Q144 44 146 90 Q128 70 100 72 Q76 70 54 90Z" fill="${h}"/>`
+    : old ? `<path d="M56 86 Q60 56 76 58 Q70 74 62 92Z M144 86 Q140 56 124 58 Q130 74 138 92Z" fill="${h}"/>`
+    : `<path d="M54 92 Q52 42 100 40 Q148 42 146 92 Q140 64 100 62 Q66 62 54 92Z" fill="${h}"/>`;
+  const glasses = old ? `<g fill="none" stroke="#444" stroke-width="3"><circle cx="80" cy="108" r="12"/><circle cx="120" cy="108" r="12"/><path d="M92 108h16"/></g>` : '';
+  const beard = (!f && p.age >= 45) ? `<path d="M76 150 Q100 166 124 150" stroke="${h}" stroke-width="4" fill="none" opacity=".55"/>` : '';
+  return `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="98" fill="${p.color}" opacity=".3"/>${hairBack}
+  <path d="M40 200 Q44 160 100 158 Q156 160 160 200Z" fill="${p.color}"/>
+  <ellipse cx="100" cy="106" rx="${kid ? 44 : 46}" ry="${kid ? 48 : 54}" fill="${skin}"/>${hairTop}
+  <circle cx="80" cy="108" r="5" fill="#2b2b2b"/><circle cx="120" cy="108" r="5" fill="#2b2b2b"/>
+  <path d="M70 94 q10 -6 20 0 M110 94 q10 -6 20 0" stroke="${old ? '#999' : '#3a2a20'}" stroke-width="3" fill="none" stroke-linecap="round"/>
+  ${glasses}<g class="mouth"><ellipse cx="100" cy="142" rx="11" ry="5" fill="#a5463f"/></g>${beard}</svg>`;
+}
+
+/* ======================= Conversation session (unlimited) ======================= */
+let sess = null;
+const busy = { speaking: false, recording: null, thinking: false };
+function setMic() {
+  const z = $('#btnMic'), t = $('#btnMicTh');
+  z.classList.toggle('rec', busy.recording === 'zh'); t.classList.toggle('rec', busy.recording === 'th');
+  const lock = !sess || busy.thinking || sess.ending;
+  z.disabled = lock || busy.recording === 'th'; t.disabled = lock || busy.recording === 'zh';
+  const w = Mic.mode() === 'whisper';
+  $('#micLabel').textContent = busy.recording === 'zh' ? '■ หยุด แล้วตรวจ' : busy.thinking ? '⏳ กำลังคิด…' : busy.speaking ? '🎙 พูดแทรกได้' : w ? '🎙 พูด (จีน/ไทย/Eng)' : '🎙 พูดจีน';
+  $('#micThLabel').textContent = busy.recording === 'th' ? '■ หยุด แล้วตรวจ' : '🇹🇭 พูดไทยล้วน';
+  ['#btnReplay', '#btnSlow', '#btnHint', '#btnType'].forEach(s => $(s).disabled = !!busy.recording || busy.thinking || !sess);
+  $('#btnEnd').disabled = !sess || !!busy.recording || busy.thinking;
+}
+function setState(t) { $('#state').innerHTML = t || ''; }
+function userTurns() { return sess ? sess.turns.filter(t => t.role === 'user') : []; }
+function updProg() { $('#progTxt').textContent = `คุยแล้ว ${userTurns().length} ครั้ง · ไม่จำกัด · จบเมื่อไหร่ก็ได้`; }
+function pickPersona(personaId) {
+  if (personaId !== 'random') return PERSONAS.find(p => p.id === personaId) || PERSONAS[0];
+  const last = store.get('lastPersona', '');
+  const other = PERSONAS.filter(p => p.id !== last);                 // alternate 李老师 / 王老师
+  return other[Math.floor(Math.random() * other.length)] || PERSONAS[0];
+}
+function startSession(personaId) {
+  closeSheet('sheetVocab'); Practice.abort(); TTS.stop(); AudioStore.clear();
+  const persona = pickPersona(personaId);
+  store.set('lastPersona', persona.id);
+  sess = { id: Date.now(), persona, turns: [], date: new Date().toISOString(), ending: false, taught: [], target: null };
+  renderTeach(null);
+  $('#pName').textContent = persona.name;
+  $('#pInfo').textContent = `${persona.th} · เสียง: ${TTS.label(persona)}`;
+  const av = $('#avatar'); av.innerHTML = avatarSVG(persona); av.style.setProperty('--pc', persona.color);
+  $('#chat').innerHTML = ''; $('#live').textContent = ''; $('#sub').innerHTML = '';
+  $('#btnMicTh').style.display = '';
+  updProg(); renderCCBtn(); show('call');
+  const first = openerFor(persona);
+  pushBot(first); botSay(first);
+}
+function pushBot(line) { sess.turns.push({ role: 'bot', zh: line.zh, py: line.py || '', th: line.th || '' }); renderChat(); }
+function renderChat() {
+  const p = sess.persona;
+  $('#chat').innerHTML = sess.turns.map((t, idx) => t.role === 'bot'
+          ? `<div class="b"><div class="dot" style="background:${p.color}">${esc(p.name[0])}</div><div class="bb"><div class="zh">${esc(t.zh)}</div>${S.cc >= 2 && t.py ? `<div class="p">${esc(t.py)}</div>` : ''}${S.cc >= 3 && t.th ? `<div class="p">${esc(t.th)}</div>` : ''}${t.teach ? `<div class="tipline">📘 คำใหม่: <span class="zh">${esc(t.teach.h)}</span> ${esc(t.teach.p)} = ${esc(t.teach.t)}</div>` : ''}</div></div>`
+    : `<div class="b me"><div class="dot" style="background:var(--ac)">我</div><div class="bb"><div class="zh">${esc(t.text)}</div>${
+        t.pending ? '<div class="p"><span class="spin"></span> กำลังส่งให้ ' + esc(p.name) + '…</div>'
+        : t.failed ? `<div class="failline">⚠️ ${esc(t.err || '')}<button data-retry="${idx}">🔄 ส่งใหม่</button></div>`
+                  : (t.check && t.check.target ? `<div class="checkline" style="color:${t.check.ok ? 'var(--ok)' : 'var(--warn)'}">${t.check.ok ? '✅' : '⚠️'} 「${esc(t.check.target)}」 ${esc(t.check.fb || (t.check.ok ? 'ใช้ถูกแล้ว' : 'ยังไม่ได้ใช้/ใช้ไม่ถูก'))}</div>` : '')
+            + (t.an && t.an.natural ? `<div class="tipline">✨ ${esc(t.an.natural.zh)}</div>` : '')}</div></div>`).join('');
+  const c = $('#chat'); c.scrollTop = c.scrollHeight;
+}
+document.addEventListener('click', e => { const r = e.target.closest('[data-retry]'); if (r && sess) { const t = sess.turns[+r.dataset.retry]; if (t && t.failed && !busy.thinking) askAI(t); } });
+
+/* ---- CC ---- */
+function renderCCBtn() { const m = S.cc; $('#ccLab').textContent = CC_MODES[m].label; $('#btnCC').classList.toggle('off', m === 0); [...$('#ccLv').children].forEach((i, k) => i.classList.toggle('on', k < m)); }
+function renderCCMenu() { $('#ccMenu').innerHTML = `<div class="h">ซับไตเติล (CC) — ตอนนี้: <b>${CC_MODES[S.cc].label}</b></div>` + CC_MODES.map((c, i) => `<button class="${S.cc === i ? 'sel' : ''}" data-cc="${i}"><span class="rd"></span><span><b>${c.label}</b><small>${c.desc}</small></span></button>`).join(''); }
+$('#btnCC').onclick = () => { renderCCMenu(); $('#ccMenu').classList.toggle('on'); };
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-cc]'); if (!c) return;
+  S.cc = +c.dataset.cc; saveS(); renderCCBtn(); renderCCMenu();
+  renderSub(lastBot(), 999); if (sess) renderChat();
+  toast('ซับไตเติล: ' + CC_MODES[S.cc].label, 1500); setTimeout(() => $('#ccMenu').classList.remove('on'), 250);
+});
+function lastBot() { if (!sess) return null; for (let i = sess.turns.length - 1; i >= 0; i--) if (sess.turns[i].role === 'bot') return sess.turns[i]; return null; }
+function renderSub(line, upto = -1) {
+  const mode = S.cc, el = $('#sub'); renderCCBtn();
+  if (!line) { el.innerHTML = ''; return; }
+  if (mode === 0) { el.innerHTML = '<span class="muted">ซับปิดอยู่ (ฝึกฟังล้วน) · กดปุ่ม CC เพื่อเลือก</span>'; return; }
+  const chars = [...line.zh].map((c, i) => `<span class="${i < upto ? 'done' : ''}">${esc(c)}</span>`).join('');
+  el.innerHTML = `<div class="box"><span class="tag">${CC_MODES[mode].tag}</span>${mode >= 2 && line.py ? `<span class="py">${esc(line.py)}</span>` : ''}<span class="hz">${chars}</span>${mode >= 3 && line.th ? `<span class="th">${esc(line.th)}</span>` : ''}</div>`;
+}
+async function botSay(line, slow = false) {
+  if (!sess) return;
+  busy.speaking = true; setMic(); setState(`${esc(sess.persona.name)} กำลังพูด…`);
+  renderSub(line, 0);
+  const av = $('#avatar');
+  await TTS.speak(line.zh, sess.persona, { rate: slow ? 0.72 : 1, onStart: () => av.classList.add('speaking'), onProgress: i => renderSub(line, i) });
+  av.classList.remove('speaking');
+  if (!sess) return;
+  renderSub(line, 999); busy.speaking = false;
+  if (sess.ending) { setState('จบบทสนทนาแล้ว 🎉 กำลังเปิดหน้าผล…'); setMic(); setTimeout(() => sess && sess.ending && finish(), 700); return; }
+  if (busy.recording) { setMic(); return; }
+  setState('ถึงตาคุณ — กดพูด แล้วตรวจข้อความก่อนส่ง');
+  setMic();
+}
+async function onMic(which) {
+  if (!sess || busy.thinking || sess.ending) return;
+  const lang = which === 'th' ? 'th-TH' : (Mic.mode() === 'whisper' ? null : S.srLang);
+  if (!busy.recording) {
+    if (busy.speaking) { TTS.stop(); busy.speaking = false; $('#avatar').classList.remove('speaking'); }
+    if (Mic.mode() === 'none') { toast('เบราว์เซอร์นี้ถอดเสียงไม่ได้ — ใส่ Groq key หรือพิมพ์แทน'); return Review.open('', null); }
+    busy.recording = which; setMic(); $('#live').textContent = '…';
+    setState(which === 'th' ? 'พูดภาษาไทยได้เลย แล้วกด ■' : 'กำลังฟังคุณ… พูดจบแล้วกด ■');
+    try { await Mic.begin(lang, t => { $('#live').textContent = t || '…'; }); }
+    catch (e) { busy.recording = null; setMic(); setState(''); micError(e); }
+  } else if (busy.recording === which) {
+    busy.recording = null; busy.thinking = true; setMic(); setState('<span class="spin"></span> กำลังถอดเสียงทั้งประโยค…');
+    const r = await Mic.end(); busy.thinking = false; setMic(); $('#live').textContent = ''; setState('ตรวจข้อความก่อนส่ง ✏️');
+    const prob = r.text ? '' : sttProblem();
+    if (S.review || !r.text) Review.open(r.text, r.audioUrl, prob);
+    else submit(r.text, r.audioUrl);
+  }
+}
+
+/* ======================= Review before sending (edit / re-speak only the wrong part) ======================= */
+const Review = {
+  patching: false, sel: null,
+      dest: 'chat',
+    open(text, audioUrl, problem, dest = 'chat') {
+      this.dest = dest;
+
+    $('#revText').value = text || '';
+    const lang = text ? (hanziCount(text) && (hasThai(text) || hasLatin(text)) ? 'จีน+ไทย/อังกฤษปน' : hanziCount(text) ? 'จีน' : hasThai(text) ? 'ไทย' : 'อังกฤษ') : '';
+    $('#revMsg').innerHTML = problem ? `<span style="color:var(--warn)">⚠️ ${esc(problem)}</span>` :
+      text ? `ระบบได้ยินแบบนี้ ${lang ? `<span class="langtag">${lang}</span>` : ''} — ถ้ามีคำผิด (เช่น คำพ้องเสียง) แก้ก่อนส่งได้เลย` : 'พิมพ์ได้ทั้งจีน ไทย อังกฤษ (คำไหนไม่รู้ภาษาจีนก็พิมพ์ไทยไปเลย)';
+    $('#revAudio').innerHTML = audioUrl ? `<audio controls src="${audioUrl}" style="width:100%"></audio>` : '';
+    $('#sheetReview')._audio = audioUrl;
+    $('#btnPatch').disabled = Mic.mode() === 'none';
+    openSheet('sheetReview'); setTimeout(() => { const t = $('#revText'); t.focus(); t.setSelectionRange(t.value.length, t.value.length); }, 50);
+  },
+  abort() { if (this.patching) { Mic.cancel(); this.patching = false; this.ui(); } },
+  ui() { $('#btnPatch').classList.toggle('rec', this.patching); $('#patchLab').textContent = this.patching ? '■ หยุด แล้วใส่คำนี้' : '🎯 พูดแก้เฉพาะส่วนที่เลือก'; },
+  async patch() {
+    const ta = $('#revText');
+    if (!this.patching) {
+      this.sel = [ta.selectionStart, ta.selectionEnd];
+      if (busy.recording) return;
+      this.patching = true; this.ui(); TTS.stop();
+      try { await Mic.begin(Mic.mode() === 'whisper' ? null : S.srLang, t => { $('#revMsg').textContent = t; }); }
+      catch (e) { this.patching = false; this.ui(); micError(e); }
+    } else {
+      this.patching = false; this.ui(); $('#revMsg').innerHTML = '<span class="spin"></span> กำลังถอดเสียงคำที่แก้…';
+      const r = await Mic.end();
+      let w = (r.text || '').replace(/[。．.!！]$/, '');
+      if (!w) { $('#revMsg').innerHTML = `<span style="color:var(--warn)">⚠️ ${esc(sttProblem() || 'ไม่ได้ยินคำใหม่')}</span>`; return; }
+      let [a, b] = this.sel || [ta.value.length, ta.value.length];
+      let pre = ta.value.slice(0, a), post = ta.value.slice(b);
+      if (hanziCount(w[0]) && /[\u4e00-\u9fff，。][ ]+$/.test(pre)) pre = pre.replace(/[ ]+$/, '');
+      if (hanziCount(w.slice(-1)) && /^[ ]+[\u4e00-\u9fff，。]/.test(post)) post = post.replace(/^[ ]+/, '');
+      ta.value = pre + w + post; a = pre.length;
+      ta.focus(); ta.setSelectionRange(a, a + w.length);
+      $('#revMsg').innerHTML = `✅ ใส่ <b class="zh">${esc(w)}</b> แทนแล้ว (ไฮไลต์อยู่) — แก้ต่อหรือกดส่ง`;
+    }
+  }
+};
+$('#btnPatch').onclick = () => Review.patch();
+$('#btnClearRev').onclick = () => { $('#revText').value = ''; $('#revText').focus(); };
+
+async function submit(text, audioUrl) {
+  closeSheet('sheetReview');
+  text = (text || '').trim();
+  if (!text || !sess) return;
+  const lang = hanziCount(text) && !hasThai(text) && !hasLatin(text) ? 'zh' : hanziCount(text) ? 'mix' : hasThai(text) ? 'th' : 'other';
+  const turn = { role: 'user', text, audio: audioUrl || null, lang, wantsEnd: STOP_RE.test(text) };
+  sess.turns.push(turn); updProg();
+  await askAI(turn);
+}
+async function askAI(turn) {
+  turn.pending = true; turn.failed = false; turn.err = null; renderChat();
+  busy.thinking = true; setMic(); setState(`<span class="spin"></span> ${esc(sess.persona.name)} กำลังฟังและคิด…`);
+  let line = null, aiEnd = false, teach = null;
+  try {
+    const msgs = [{ role: 'system', content: sysTurn(sess.persona, turn.wantsEnd, sess.target, hskCands(24)) }];
+    const hist = [];
+    for (const t of sess.turns) { if (t === turn) break; if (t.role === 'bot') hist.push({ role: 'assistant', content: t.zh }); else if (!t.failed) hist.push({ role: 'user', content: t.text }); }
+    msgs.push(...hist.slice(-16));                                   // keep the prompt small → faster, fewer errors
+    msgs.push({ role: 'user', content: `Learner said (${turn.lang === 'th' ? 'in Thai — they did not know the Chinese' : turn.lang === 'mix' ? 'Chinese mixed with Thai/English' : turn.lang === 'other' ? 'in English' : 'in Chinese'}):\n${turn.text}` });
+    const a = await AI.chat(msgs, { onWait: w => setState(`AI คิวเต็ม รออีก ~${w} วินาที…`) });
+    if (!sess) return;
+    turn.an = normAnalysis(a.analysis, turn.text); turn.vocab = Array.isArray(a.vocab) ? a.vocab.filter(v => v && v.h) : [];
+    if (!a.reply_zh) throw new Error('AI ตอบกลับว่างเปล่า');
+    line = L(a.reply_zh, a.reply_py || '', a.reply_th || '');
+        aiEnd = a.end === true;
+    turn.check = sess.target && a.check ? { target: sess.target.h, used: !!a.check.used, ok: !!a.check.ok, fb: a.check.feedback_th || '' } : null;
+    if (!aiEnd && !turn.wantsEnd) teach = normTeach(a.teach);
+
+  } catch (e) { if (!sess) return; turn.err = e.message; turn.failed = true; }
+  turn.pending = false; busy.thinking = false;
+  if (!line) {
+    renderChat(); setMic();
+    if (turn.wantsEnd) { sess.ending = true; setState('จบบทสนทนา กำลังเปิดหน้าผล…'); setTimeout(() => sess && finish(), 600); return; }
+    setState(`⚠️ ${esc(turn.err)} — กด <b>🔄 ส่งใหม่</b> ที่ข้อความของคุณ`);
+    return;
+  }
+  if (aiEnd || turn.wantsEnd) sess.ending = true;
+    pushBot(line);
+  if (teach) {
+    sess.turns[sess.turns.length - 1].teach = teach;
+    sess.target = teach; sess.taught.push(teach); markSeen(teach.h); bankAdd([{ h: teach.h, p: teach.p, t: teach.t, why_th: 'ครูสอนในบทสนทนา' }]);
+    renderTeach(teach); renderChat();
+  } else if (sess.ending) renderTeach(null);
+  await botSay(line);
+}
+
+/* ======================= Hint ======================= */
+function openHint() {
+  const b = lastBot() || {};
+  $('#hintIn').innerHTML = `<h3>💡 ช่วยคิด <button class="ib" data-close>✕</button></h3>
+    <div class="muted">${esc(sess.persona.name)} พูดว่า:</div><div class="zhb">${esc(b.zh || '')}</div><div class="pyb">${esc(b.py || '')}</div><div class="thb">${esc(b.th || '')}</div>${accentBar(b.zh, 3)}
+    <div class="sec">อยากพูดอะไร? พิมพ์ไทย/อังกฤษได้เลย</div>
+    <textarea id="hintIn2" placeholder="เช่น ฉันชอบอากาศร้อนเพราะชอบเหงื่อออก"></textarea>
+    <button class="btn sm" id="btnHintGo" style="margin-top:8px">แปลเป็นจีนแบบคนจีนพูด</button>
+    <div id="hintOut"></div>`;
+  openSheet('sheetHint');
+  $('#btnHintGo').onclick = async () => {
+    const q = $('#hintIn2').value.trim(); if (!q) return;
+    $('#hintOut').innerHTML = '<div class="muted" style="margin-top:8px"><span class="spin"></span> กำลังแปล…</div>';
+    try {
+      const a = await AI.chat([{ role: 'system', content: 'Translate the Thai learner\'s intended message into natural spoken Mandarin a native speaker would say in casual conversation (HSK 2-4 level if possible). Return ONLY JSON {"zh":"","py":"pinyin with tone marks","th":"back-translation in Thai","words":[{"h":"","p":"","t":""}]}' }, { role: 'user', content: `Context — the other person said: ${b.zh || ''}\nI want to say: ${q}` }]);
+      $('#hintOut').innerHTML = `<div class="better"><div class="zhb">${esc(a.zh)}</div><div class="pyb">${esc(a.py)}</div><div class="thb">${esc(a.th)}</div>${accentBar(a.zh, 3)}
+        <div style="margin-top:6px">${(a.words || []).map(w => vocabChip(w.h, w)).join('')}</div>
+        <button class="btn sm" data-shadow="${esc(a.zh)}" data-py="${esc(a.py)}" data-th="${esc(a.th)}" style="margin-top:8px">🎙 ฝึกพูดประโยคนี้ก่อน</button></div>`;
+    } catch (e) { $('#hintOut').innerHTML = `<div class="badbox">${esc(e.message)}</div>`; }
+  };
+}
+
+/* ======================= Report ======================= */
+let curRep = null;
+async function finish() {
+  if (!sess) return;
+  TTS.stop(); Mic.cancel(); busy.recording = null; busy.speaking = false; busy.thinking = false;
+  const turns = []; let prevBot = null;
+  for (const t of sess.turns) { if (t.role === 'bot') prevBot = t; else turns.push({ bot: prevBot ? { zh: prevBot.zh, py: prevBot.py, th: prevBot.th } : null, user: t.text, lang: t.lang, audio: t.audio, an: t.an || null, vocab: t.vocab || [], err: null }); }
+  const rep = { id: sess.id, date: sess.date, persona: sess.persona.id, turns, convo: sess.turns.filter(t => t.role === 'bot' || !t.failed).map(t => t.role === 'bot' ? { r: 'b', zh: t.zh } : { r: 'u', t: t.text }), sum: null, taught: (sess.taught || []).slice(), checks: sess.turns.filter(t => t.check).map(t => t.check) };
+  sess = null;
+  if (!turns.length) return goHome();
+  curRep = rep; saveReport(rep); renderReport(rep); show('report');
+  const missing = rep.turns.map((t, i) => (!t.an ? i : -1)).filter(i => i >= 0);
+  if (missing.length) await analyseMissing(rep, missing);
+  await summarise(rep);
+}
+async function analyseMissing(rep, idx) {
+  try {
+    for (let k = 0; k < idx.length; k += 6) {                       // small batches → fewer failures
+      const part = idx.slice(k, k + 6);
+      const items = part.map(i => ({ i, context: rep.turns[i].bot ? rep.turns[i].bot.zh : '', answer: rep.turns[i].user }));
+      const out = await AI.chat([{ role: 'system', content: SYS_ANALYSE }, { role: 'user', content: JSON.stringify(items) }]);
+      (out.turns || []).forEach(x => { const t = rep.turns[x.i]; if (t) { t.an = normAnalysis(x.analysis || x, t.user); t.vocab = x.vocab || t.vocab; } });
+      saveReport(rep); if (curRep === rep) renderReport(rep);
+    }
+    rep.aiErr = null;
+  } catch (e) { rep.aiErr = e.message; if (curRep === rep) renderReport(rep); }
+}
+async function summarise(rep) {
+  try {
+    const convo = rep.convo.slice(-40).map(c => (c.r === 'b' ? 'Partner: ' + c.zh : 'Learner: ' + c.t)).join('\n');
+    const notes = rep.turns.map((t, i) => t.an ? `#${i + 1} meant: ${t.an.meaning} | natural: ${t.an.natural ? t.an.natural.zh : ''} | missing: ${(t.an.missing || []).map(m => m.zh).join(',')}` : '').filter(Boolean).slice(-20).join('\n');
+    const s = await AI.chat([{ role: 'system', content: SYS_SUMMARY }, { role: 'user', content: convo + '\n\nTeacher notes:\n' + notes }]);
+    rep.sum = { strengths: s.strengths || [], improve: s.improve || [], vocab: (s.vocab || []).filter(v => v && v.h) };
+  } catch (e) { rep.sum = { strengths: [], improve: [], vocab: [], err: e.message }; }
+  saveReport(rep); if (curRep === rep) renderReport(rep);
+}
+function allVocab(rep) {
+  const m = new Map();
+    (rep.taught || []).map(w => ({ h: w.h, p: w.p, t: w.t, hsk: w.hsk, why_th: 'HSK ' + w.hsk + ' · ครูสอนในบทสนทนา' })).concat((rep.sum && rep.sum.vocab) || [], ...rep.turns.map(t => t.vocab || []), ...rep.turns.map(t => ((t.an && t.an.missing) || []).map(x => ({ h: x.zh, p: x.py, t: x.th, why_th: x.why_th })))).forEach(v => { if (v && v.h && !m.has(v.h)) m.set(v.h, v); });
+  return [...m.values()];
+}
+function saveReport(rep) {
+  bankAdd(allVocab(rep));
+if (!S.saveHistory) return;
+  const his = store.get('history4', []).filter(h => h.id !== rep.id);
+  his.unshift({ ...rep, turns: rep.turns.map(t => ({ ...t, audio: null })) });
+  store.set('history4', his.slice(0, 40));
+}
+function scoreOf(rep) { const a = rep.turns.filter(t => t.an); return a.length ? Math.round(a.reduce((s, t) => s + t.an.score, 0) / a.length) : null; }
+function segHTML(segs) {
+  let n = 0;
+  return segs.map(s => {
+    if (s.k === 'ok') return `<span class="ok">${esc(s.t)}</span>`;
+    if (s.k === 'filler' || s.k === 'repeat') return `<span class="${s.k}">${esc(s.t)}</span>`;
+    n++;
+    if (s.fix) return `<span class="${s.k === 'unclear' ? 'unclear' : 'wrong'}"><s>${esc(s.t)}</s><b>${esc(s.fix)}</b><span class="num">${n}</span></span>`;
+    return `<span class="${s.k === 'foreign' ? 'foreign' : 'nofix'}">${esc(s.t)}<span class="num">${n}</span></span>`;
+  }).join('');
+}
+function fixList(segs) {
+  let n = 0; const out = [];
+  segs.forEach(s => {
+    if (s.k === 'ok') return;
+    if (s.k === 'filler' || s.k === 'repeat') { if (s.why) out.push(`<div class="fix f-${s.k}"><span class="n">·</span><div><span class="zhf"><del>${esc(s.t)}</del></span> — ${esc(s.why)}</div></div>`); return; }
+    n++;
+    const tag = { wrong: 'ใช้ผิด', unclear: 'น่าจะตั้งใจพูดว่า', foreign: 'คำจีนคือ' }[s.k] || '';
+    out.push(`<div class="fix f-${s.k}"><span class="n">${n}</span><div><span class="zhf"><del>${esc(s.t)}</del>${s.fix ? ` → <ins>${esc(s.fix)}</ins>` : ''}</span> <span class="muted">(${tag})</span><div>${esc(s.why)}</div></div></div>`);
+  });
+  return out.join('');
+}
+const LEGEND = `<div class="legend"><span><i style="background:var(--ok)"></i>พูดถูกและเป็นธรรมชาติ</span><span><i style="background:var(--bad)"></i>ผิด → <b style="color:var(--ok)">คำที่ควรใช้</b></span><span>〰 ระบบได้ยินเพี้ยน</span><span><i style="background:var(--pu)"></i>คำไทย/อังกฤษ</span><span><i style="background:var(--or)"></i>เสียงลังเล/พูดซ้ำ</span></div>`;
+function renderReport(rep) {
+  curRep = rep;
+  const p = PERSONAS.find(x => x.id === rep.persona) || PERSONAS[0];
+  const score = scoreOf(rep), col = score == null ? 'var(--mu)' : score >= 80 ? 'var(--ok)' : score >= 55 ? 'var(--warn)' : 'var(--bad)';
+  const analysed = rep.turns.filter(t => t.an).length;
+  const badge = { good: '✅ เป็นธรรมชาติ', ok: '⚠️ เข้าใจได้ ปรับอีกนิด', wrong: '❌ ต้องแก้' };
+  const cards = rep.turns.map((t, i) => {
+    const a = t.an;
+    const head = `<span class="badge ${a ? a.status : 'na'}">${a ? badge[a.status] + ' · ' + a.score : 'ยังไม่ได้วิเคราะห์'}</span><b>ประโยคที่ ${i + 1}</b>`;
+    const q = t.bot ? `<div class="lab">🧑 ${esc(p.name)} พูด</div><div class="zhb">${esc(t.bot.zh)}</div><div class="pyb">${esc(t.bot.py)}</div><div class="thb">${esc(t.bot.th)}</div>` : '';
+    const audio = t.audio ? `<audio controls src="${t.audio}" style="width:100%;height:34px;margin-top:6px"></audio>` : '';
+    const said = `<div class="lab">🗣️ คุณพูด</div>`;
+    if (!a) return `<div class="card tcard">${head}${q}${said}<div class="hl">${esc(t.user)}</div>${audio}
+      <div class="warnbox">${rep.aiErr ? 'AI วิเคราะห์ไม่สำเร็จ: ' + esc(rep.aiErr) : '<span class="spin"></span> กำลังวิเคราะห์…'}</div></div>`;
+    const hl = a.segs.length ? `<div class="hl">${segHTML(a.segs)}</div>` : `<div class="hl">${esc(t.user)}</div>`;
+    return `<div class="card tcard">${head}${q}${said}${hl}${audio}
+      <div class="mean">🇹🇭 <b>สิ่งที่คุณพยายามจะสื่อ:</b> ${esc(a.meaning)}${a.answered ? '' : '<div class="muted" style="margin-top:4px">⚠️ ยังไม่ได้ตอบสิ่งที่ถูกถามโดยตรง</div>'}</div>
+      ${a.natural ? `<div class="better"><div class="lab" style="margin:0 0 4px">✅ คนจีนจะพูดความหมายนี้ว่า</div><div class="zhb">${esc(a.natural.zh)}</div><div class="pyb">${esc(a.natural.py)}</div><div class="thb">${esc(a.natural.th)}</div>${accentBar(a.natural.zh, 4)}
+        <button class="btn sm" style="margin-top:8px" data-shadow="${esc(a.natural.zh)}" data-py="${esc(a.natural.py)}" data-th="${esc(a.natural.th)}">🎙 ฝึกพูดประโยคนี้</button></div>` : ''}
+      ${a.segs.some(s => s.k !== 'ok') ? `<div class="lab">🔍 จุดที่ต้องแก้ (ตามเลขในประโยคด้านบน)</div>${fixList(a.segs)}` : ''}
+      ${a.missing.length ? `<div class="lab">➕ คำที่คุณขาด/นึกไม่ออก</div>${a.missing.map(m => `<div class="miss"><span class="zhf zh" style="font-size:17px">${esc(m.zh)}</span> <span class="pyb">${esc(m.py || '')}</span> = ${esc(m.th || '')}<div class="muted">${esc(m.why_th || '')}</div></div>`).join('')}` : ''}
+      ${a.comment ? `<div class="muted" style="margin-top:8px">💬 ${esc(a.comment)}</div>` : ''}</div>`;
+  }).join('');
+  const s = rep.sum, voc = allVocab(rep);
+  const failed = rep.aiErr || (s && s.err);
+  $('#repBody').innerHTML = `
+    <div class="card score"><div class="ring" style="background:conic-gradient(${col} ${(score || 0) * 3.6}deg,var(--line) 0)"><span>${score == null ? '–' : score}</span></div>
+      <div><b>คุยกับ ${esc(p.name)} (${esc(p.city)}) จบแล้ว!</b><div class="muted">พูด ${rep.turns.length} ครั้ง · วิเคราะห์แล้ว ${analysed}</div>
+      <div class="muted">🎧 ไฟล์เสียงเก็บชั่วคราวในหน่วยความจำ ลบอัตโนมัติเมื่อกลับหน้าแรก/เริ่มคุยใหม่/ปิดหน้า</div></div></div>
+    <div class="card" style="margin-top:12px">${!s ? '<span class="spin"></span> กำลังสรุปและเลือกคำศัพท์จากบทสนทนาของคุณ…' : s.err ? `<div class="warnbox">สรุปภาพรวมไม่สำเร็จ: ${esc(s.err)}</div>` :
+      `<b>💪 จุดแข็ง</b><ul class="cl">${s.strengths.map(x => `<li>${esc(x)}</li>`).join('')}</ul><b>🎯 ควรฝึกต่อ</b><ul class="cl">${s.improve.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`}</div>
+    ${failed ? `<div class="row" style="margin-top:10px"><button class="btn sm" id="btnRetry">🔄 วิเคราะห์ใหม่</button><button class="btn sm ghost" id="btnPaste">📋 ให้ Copilot วิเคราะห์แทน</button></div>` : ''}
+          ${(rep.taught || []).length ? `<div class="sec">📘 คำ HSK 3–4 ที่ครูสอนวันนี้ (${rep.taught.length} คำ) — แตะเพื่อฝึกแต่งประโยค</div><div>${rep.taught.map(w => { const c = (rep.checks || []).find(x => x.target === w.h); return vocabChip(w.h, { p: w.p, t: w.t, hsk: w.hsk, why: c ? (c.ok ? '✅ คุณใช้ถูกแล้ว' : '⚠️ ยังใช้ไม่ถูก ลองฝึกอีกครั้ง') : 'ยังไม่ได้แต่งประโยค' }); }).join('')}</div>` : ''}
+      <div class="sec">📖 คำศัพท์ทั้งหมดจากบทสนทนา — แตะเพื่อฟัง ดูตัวอย่าง และฝึกพูด</div>
+    <div>${voc.length ? voc.map(v => vocabChip(v.h, v)).join('') : '<span class="muted">จะขึ้นเมื่อ AI วิเคราะห์เสร็จ</span>'}</div>
+    <div class="sec">📝 ทีละประโยค: ความหมายที่คุณตั้งใจ → ประโยคแบบคนจีนพูดจริง</div>${LEGEND}${cards}
+    <div class="row" style="margin-top:18px"><button class="btn ghost" id="btnSame">🔁 คุยกับ ${esc(p.name)} อีก</button><button class="btn" id="btnNew">✨ คุยกับคนใหม่</button></div>`;
+  $('#btnSame').onclick = () => startSession(p.id);
+  $('#btnNew').onclick = () => startSession('random');
+  const rt = $('#btnRetry'); if (rt) rt.onclick = async () => { rep.aiErr = null; rep.sum = null; renderReport(rep); const miss = rep.turns.map((t, i) => (!t.an ? i : -1)).filter(i => i >= 0); if (miss.length) await analyseMissing(rep, miss); await summarise(rep); };
+  const pb = $('#btnPaste'); if (pb) pb.onclick = () => openPaste(rep);
+}
+$('#btnCopy').onclick = () => {
+  const rep = curRep; if (!rep) return;
+  const txt = rep.turns.map((t, i) => `${i + 1}. ${t.bot ? 'คู่สนทนา: ' + t.bot.zh + '\n   ' : ''}ฉันพูด: ${t.user}${t.an ? `\n   ความหมาย: ${t.an.meaning}\n   ควรพูด: ${t.an.natural ? t.an.natural.zh + ' (' + t.an.natural.py + ')' : ''}` + t.an.segs.filter(s => s.k !== 'ok' && s.fix).map(s => `\n   - ${s.t} → ${s.fix}: ${s.why}`).join('') : ''}`).join('\n\n')
+    + '\n\nคำศัพท์: ' + allVocab(rep).map(v => `${v.h} (${v.p}) ${v.t}`).join(' / ');
+  copyText(txt).then(() => toast('คัดลอกรายงานแล้ว')).catch(() => toast('คัดลอกไม่ได้'));
+};
+function copyText(t) { if (navigator.clipboard) return navigator.clipboard.writeText(t).catch(() => fallbackCopy(t)); return fallbackCopy(t); }
+function fallbackCopy(t) { return new Promise((res, rej) => { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy') ? res() : rej(); } catch (e) { rej(e); } ta.remove(); }); }
+function openPaste(rep) {
+  const items = rep.turns.map((t, i) => ({ i, context: t.bot ? t.bot.zh : '', answer: t.user }));
+  const prompt = `${SYS_ANALYSE}\n\nLearner answers:\n${JSON.stringify(items, null, 1)}`;
+  $('#pasteIn').innerHTML = `<h3>📋 ให้ Copilot วิเคราะห์แทน <button class="ib" data-close>✕</button></h3>
+    <ol style="font-size:14px;padding-left:20px"><li>กดคัดลอกคำสั่ง</li><li>วางใน Copilot แล้วส่ง</li><li>คัดลอกคำตอบ (JSON) กลับมาวางด้านล่าง แล้วกดนำผลมาแสดง</li></ol>
+    <textarea id="pPrompt" readonly style="font-size:12px;min-height:80px">${esc(prompt)}</textarea>
+    <button class="btn sm" id="btnCopyPrompt" style="margin:8px 0">📋 คัดลอกคำสั่ง</button>
+    <textarea id="pReply" placeholder="วางคำตอบจาก Copilot ที่นี่…" style="font-size:13px;min-height:110px"></textarea>
+    <button class="btn" id="btnApplyAI" style="margin-top:10px">นำผลมาแสดง ✅</button>`;
+  openSheet('sheetPaste');
+  $('#btnCopyPrompt').onclick = () => copyText(prompt).then(() => toast('คัดลอกแล้ว')).catch(() => { $('#pPrompt').select(); });
+  $('#btnApplyAI').onclick = () => {
+    try { const out = parseJSONLoose($('#pReply').value); (out.turns || []).forEach(x => { const t = rep.turns[x.i]; if (t) { t.an = normAnalysis(x.analysis || x, t.user); t.vocab = x.vocab || t.vocab; } }); rep.aiErr = null; saveReport(rep); renderReport(rep); closeSheet('sheetPaste'); }
+    catch (e) { toast('อ่านผลไม่ได้: ' + e.message); }
+  };
+}
+
+/* ======================= Vocabulary & practice ======================= */
+function vocabChip(w, v = {}) {
+  return `<button class="chip" data-vocab="${esc(w)}" data-p="${esc(v.p || '')}" data-t="${esc(v.t || '')}"><span class="p">${esc(v.p || '')}</span><span class="h">${esc(w)}</span><span class="t">${esc(v.t || '')}</span>${(v.hsk || hskLevel(w)) ? `<span class="hk">HSK ${esc(v.hsk || hskLevel(w))}</span>` : ''}${v.why_th || v.why ? `<span class="why">${esc(v.why_th || v.why)}</span>` : ''}<span class="go">แตะเพื่อฝึก ›</span></button>`;
+}
+document.addEventListener('click', e => { const c = e.target.closest('[data-vocab]'); if (c) openVocab(c.dataset.vocab, { p: c.dataset.p, t: c.dataset.t }); });
+async function vocabInfo(w) {
+  const cache = store.get('vcache4', {});
+  if (cache[w]) return cache[w];
+  const d = await AI.chat([{ role: 'system', content: SYS_VOCAB }, { role: 'user', content: w }]);
+  if (!d.ex || !d.ex.length) throw new Error('AI ไม่ได้ให้ตัวอย่าง');
+  cache[w] = d; store.set('vcache4', cache); return d;
+}
+async function openVocab(word, hint) {
+  $('#vocabIn').innerHTML = `<h3><span>คำศัพท์</span><button class="ib" data-close>✕</button></h3>
+    <div class="vhead"><div class="p">${esc(hint.p || '')}</div><div class="h">${esc(word)}</div><div class="muted">${esc(hint.t || '')}</div></div>${accentBar(word, 5)}
+    <div id="vBody"><div class="muted" style="margin-top:10px"><span class="spin"></span> กำลังโหลดตัวอย่างการใช้…</div></div>`;
+  openSheet('sheetVocab');
+  let v;
+  try { v = await vocabInfo(word); } catch (e) { $('#vBody').innerHTML = `<div class="badbox">โหลดตัวอย่างไม่ได้: ${esc(e.message)}</div><button class="btn sm" style="margin-top:8px" id="vRetry">🔄 ลองใหม่</button>`; $('#vRetry').onclick = () => openVocab(word, hint); return; }
+  if (!$('#sheetVocab').classList.contains('on')) return;
+  const tabs = [['ex', '📖 ตัวอย่างประโยค'], ['shadow', '🔁 ฟัง-พูดตาม'], ['tr', '🇹🇭→🇨🇳 แปลแล้วพูด'], ['ask', '💬 ตอบคำถาม'], ['free', '✍️ แต่งประโยคเอง']];
+  $('#vBody').innerHTML = `${v.note_th ? `<div class="infobox">💡 ${esc(v.note_th)}</div>` : ''}<div class="tabs">${tabs.map(([k, l], i) => `<button data-vt="${k}" class="${i ? '' : 'sel'}">${l}</button>`).join('')}</div><div id="vPane"></div>`;
+  const pane = $('#vPane');
+  const hl = s => esc(s).split(esc(word)).join(`<b style="color:#9cd34f">${esc(word)}</b>`);
+  const showTab = k => {
+    document.querySelectorAll('[data-vt]').forEach(b => b.classList.toggle('sel', b.dataset.vt === k)); Practice.abort();
+    if (k === 'ex') pane.innerHTML = v.ex.map((x, i) => `<div class="prac"><div class="task">ตัวอย่างที่ ${i + 1}</div><div class="zhb">${hl(x.zh)}</div><div class="pyb">${esc(x.py)}</div><div class="thb">${esc(x.th)}</div>${accentBar(x.zh, 4)}<button class="btn sm ghost" style="margin-top:8px" data-shadow="${esc(x.zh)}" data-py="${esc(x.py)}" data-th="${esc(x.th)}">🎙 พูดตามประโยคนี้</button></div>`).join('');
+    else if (k === 'shadow') Practice.render(pane, { mode: 'shadow', task: 'ฟังแล้วพูดตามให้ครบ', target: v.ex[0].zh, py: v.ex[0].py, th: v.ex[0].th });
+    else if (k === 'tr') { const x = v.ex[1] || v.ex[0]; Practice.render(pane, { mode: 'graded', word, task: `พูดประโยคนี้เป็นจีน โดยใช้คำว่า「${word}」`, thai: x.th, q: `Translate into Chinese using 「${word}」: ${x.th}`, hint: x }); }
+    else if (k === 'ask') Practice.render(pane, { mode: 'graded', word, task: `ฟังคำถาม แล้วตอบโดยใช้คำว่า「${word}」`, zhq: v.ask, q: v.ask && v.ask.zh, hint: v.ex[0] });
+    else Practice.render(pane, { mode: 'graded', word, task: `แต่งประโยคเรื่องจริงของคุณเองด้วยคำว่า「${word}」`, q: `Make your own sentence with 「${word}」`, hint: v.ex[0] });
+  };
+  document.querySelectorAll('[data-vt]').forEach(b => b.onclick = () => showTab(b.dataset.vt));
+  showTab('ex');
+}
+function openShadow(zh, py, th) {
+  $('#vocabIn').innerHTML = `<h3>🎙 ฝึกพูดประโยค <button class="ib" data-close>✕</button></h3><div id="vPrac"></div>`;
+  openSheet('sheetVocab');
+  Practice.render($('#vPrac'), { mode: 'shadow', task: 'ฟังแล้วพูดตามให้ครบทุกคำ', target: zh, py, th });
+}
+const SH_PRESETS = [
+  { k: 'read', label: '📖 อ่านตาม', v: [1, 1, 1] },
+  { k: 'hz', label: '汉字 อย่างเดียว', v: [1, 0, 0] },
+  { k: 'mean', label: '🇹🇭 รู้แค่ความหมาย', v: [0, 0, 1] },
+  { k: 'ear', label: '👂 ฟังล้วน', v: [0, 0, 0] }
+];
+function shadowViewHTML(c) {
+  const on = (k, l) => `<button class="${S[k] ? 'on' : 'off'}" data-shv="${k}">${S[k] ? '👁' : '🚫'} ${l}</button>`;
+  const hidden = [!S.shHz && 'ตัวจีน', !S.shPy && 'พินอิน', !S.shTh && 'คำแปล'].filter(Boolean);
+  return `<div class="vtog"><span class="lb">แสดง:</span>${on('shHz', 'ตัวจีน')}${on('shPy', 'พินอิน')}${on('shTh', 'คำแปลไทย')}</div>
+    <div class="vtog"><span class="lb">โหมดด่วน:</span>${SH_PRESETS.map(p => `<button class="preset ${p.v[0] == S.shHz && p.v[1] == S.shPy && p.v[2] == S.shTh ? 'on' : ''}" data-shp="${p.k}">${p.label}</button>`).join('')}</div>
+    <div>
+      ${S.shHz || c.peek ? `<div class="target">${esc(c.target)}</div>` : ''}
+      ${(S.shPy || c.peek) && c.py ? `<div class="pyb">${esc(c.py)}</div>` : ''}
+      ${(S.shTh || c.peek) && c.th ? `<div class="thb" style="font-size:15px">${esc(c.th)}</div>` : ''}
+      ${hidden.length && !c.peek ? `<div class="hidebox">🙈 ซ่อน${hidden.join(' / ')}อยู่ — ฟังแล้วพูดตามจากหูนะ<button data-peek="1">👁 แอบดูเฉลย</button></div>` : c.peek ? `<div class="hidebox">แอบดูอยู่<button data-peek="0">🙈 ซ่อนอีกครั้ง</button></div>` : ''}
+    </div>
+    <div><button class="bigplay" data-shplay="1">▶ ฟังประโยค</button><button class="bigplay" data-shplay="0.7">🐢 ฟังช้า</button></div>
+    ${accentBar(c.target, 4)}`;
+}
+const Practice = {
+  cfg: null, rec: false, el: null,
+  abort() { if (this.rec) { Mic.cancel(); this.rec = false; } },
+  render(el, cfg) {
+    this.abort(); this.cfg = cfg; this.el = el;
+    const autoplay = cfg.mode === 'shadow' && !S.shHz && !cfg.played;
+    el.innerHTML = `<div class="prac"><div class="task">${esc(cfg.task)}</div>
+      ${cfg.thai ? `<div class="thprompt">🇹🇭 ${esc(cfg.thai)}</div>` : ''}
+      ${cfg.zhq ? `<div class="target">${esc(cfg.zhq.zh)}</div><div class="pyb">${esc(cfg.zhq.py || '')}</div><div class="thb">${esc(cfg.zhq.th || '')}</div>${accentBar(cfg.zhq.zh, 4)}` : ''}
+      ${cfg.mode === 'shadow' ? `<div data-shview>${shadowViewHTML(cfg)}</div>` : ''}
+      ${cfg.hint ? `<details style="margin-top:6px"><summary>ดูตัวอย่าง/เฉลย</summary><div class="zhb">${esc(cfg.hint.zh)}</div><div class="pyb">${esc(cfg.hint.py || '')}</div><div class="thb">${esc(cfg.hint.th || '')}</div></details>` : ''}
+      <button class="pmic" data-pmic><span class="wave"><i></i><i></i><i></i><i></i><i></i></span><span class="pl">🎙 กดแล้วพูด</span></button>
+      <div class="live zh" data-plive style="margin-top:6px"></div><div data-pres></div>
+      <details style="margin-top:6px"><summary>⌨️ พิมพ์แทนการพูด</summary><textarea data-ptype style="min-height:56px;margin-top:6px"></textarea><button class="btn sm" data-ptypego style="margin-top:6px">ตรวจ</button></details></div>`;
+    if (autoplay) { cfg.played = true; setTimeout(() => { if (this.cfg === cfg) TTS.speak(cfg.target, accentPersonas(1)[0]); }, 250); }
+  },
+  refreshView() { const box = this.el && this.el.querySelector('[data-shview]'); if (box && this.cfg) box.innerHTML = shadowViewHTML(this.cfg); },
+  async toggle(btn) {
+    const box = btn.closest('.prac'), lab = btn.querySelector('.pl');
+    if (busy.recording || Review.patching) return toast('ไมค์กำลังใช้งานอยู่');
+    if (!this.rec) {
+      TTS.stop();
+      if (Mic.mode() === 'none') return toast('เบราว์เซอร์นี้ถอดเสียงไม่ได้ — ใช้ช่องพิมพ์แทน');
+      try { this.rec = true; btn.classList.add('rec'); lab.textContent = '■ หยุดแล้วตรวจ'; await Mic.begin(Mic.mode() === 'whisper' ? 'zh' : S.srLang, t => { box.querySelector('[data-plive]').textContent = t; }); }
+      catch (e) { this.rec = false; btn.classList.remove('rec'); lab.textContent = '🎙 กดแล้วพูด'; micError(e); }
+    } else {
+      this.rec = false; btn.classList.remove('rec'); lab.textContent = '⏳ กำลังตรวจ…'; btn.disabled = true;
+      const r = await Mic.end(); btn.disabled = false; lab.textContent = '🎙 พูดอีกครั้ง'; box.querySelector('[data-plive]').textContent = '';
+      this.grade(box, r.text, r.audioUrl);
+    }
+  },
+  async grade(box, said, audioUrl) {
+    const c = this.cfg, out = box.querySelector('[data-pres]');
+    if (!hanziCount(said)) { out.innerHTML = `<div class="warnbox">${esc(sttProblem() || 'ไม่ได้ยินเสียงภาษาจีน ลองพูดใหม่')}</div>`; return; }
+    const aud = audioUrl ? `<audio controls src="${audioUrl}" style="width:100%;height:32px;margin-top:6px"></audio>` : '';
+    if (c.mode === 'shadow') {
+      const cmp = compareShadow(c.target, said), col = cmp.score >= 90 ? 'var(--ok)' : cmp.score >= 70 ? 'var(--warn)' : 'var(--bad)';
+      const missed = cmp.ops.filter(o => o.k === 'del').map(o => o.t);
+      out.innerHTML = `<div class="lab">ผลการพูดตาม: <b style="color:${col}">${cmp.score}%</b> ${cmp.score >= 90 ? '🎉 เยี่ยม!' : cmp.score >= 70 ? '👍 ใกล้แล้ว' : '💪 ลองอีกครั้ง'}</div><div class="bar"><i style="width:${cmp.score}%;background:${col}"></i></div>
+        <div class="lab">ประโยคเป้าหมาย (เขียว = พูดได้ · แดง = ตกหล่น/ไม่ชัด)</div><div class="hl">${cmp.ops.filter(o => o.k !== 'ins').map(o => `<span class="${o.k === 'eq' ? 'ok' : 'nofix'}">${esc(o.t)}</span>`).join('')}</div>
+        ${c.py ? `<div class="pyb">${esc(c.py)}</div>` : ''}${c.th ? `<div class="thb">${esc(c.th)}</div>` : ''}
+        <div class="lab">ระบบได้ยินคุณพูดว่า</div><div class="hl">${cmp.ops.filter(o => o.k !== 'del').map(o => `<span class="${o.k === 'eq' ? 'ok' : 'filler'}">${esc(o.t)}</span>`).join('')}</div>
+        ${missed.length ? `<div class="fix"><span class="n">!</span><div>คำที่ยังพูดไม่ออก/ไม่ชัด: <span class="zhf">${esc(missed.join('、'))}</span> — ฟังอีกครั้งแล้วพูดเฉพาะท่อนนั้นช้า ๆ</div></div>` : ''}${aud}`;
+      return;
+    }
+    out.innerHTML = '<div class="muted"><span class="spin"></span> AI กำลังตรวจ…</div>';
+    try {
+      const r = await AI.chat([{ role: 'system', content: SYS_GRADE }, { role: 'user', content: JSON.stringify({ task: c.q, target_word: c.word, learner_said: said }) }]);
+      const a = normAnalysis(r.analysis, said) || { segs: [], missing: [], score: 0, status: 'wrong' };
+      const used = r.used !== false && said.includes(c.word);
+      const head = !used ? `❌ ยังไม่ได้ใช้คำว่า「${esc(c.word)}」` : r.use_ok === false ? `⚠️ ใช้「${esc(c.word)}」แล้ว แต่ยังใช้ไม่ถูก` : a.status === 'good' ? `✅ ใช้「${esc(c.word)}」ได้ถูกและเป็นธรรมชาติ` : `⚠️ ใช้「${esc(c.word)}」ถูก แต่ประโยคยังปรับได้`;
+      out.innerHTML = `<div class="lab" style="font-size:15px"><b>${head}</b> · ${used ? a.score : Math.min(a.score, 40)}</div>
+        <div class="hl">${a.segs.length ? segHTML(a.segs) : esc(said)}</div>${aud}
+        ${a.meaning ? `<div class="mean">🇹🇭 <b>คุณพูดว่า:</b> ${esc(a.meaning)}</div>` : ''}
+        ${a.natural ? `<div class="better"><div class="lab" style="margin:0 0 4px">✅ แบบคนจีนพูด</div><div class="zhb">${esc(a.natural.zh)}</div><div class="pyb">${esc(a.natural.py)}</div>${accentBar(a.natural.zh, 3)}</div>` : ''}
+        ${fixList(a.segs)}${a.comment ? `<div class="muted" style="margin-top:6px">💬 ${esc(a.comment)}</div>` : ''}`;
+    } catch (e) { out.innerHTML = `<div class="badbox">ตรวจไม่ได้: ${esc(e.message)}</div><div class="muted">ระบบได้ยิน: <span class="zh">${esc(said)}</span></div>${aud}`; }
+  }
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-pmic]'); if (b) Practice.toggle(b);
+  const t = e.target.closest('[data-ptypego]'); if (t) { const box = t.closest('.prac'); Practice.grade(box, box.querySelector('[data-ptype]').value.trim(), null); }
+  const sh = e.target.closest('[data-shadow]'); if (sh) openShadow(sh.dataset.shadow, sh.dataset.py, sh.dataset.th);
+  const v = e.target.closest('[data-shv]'); if (v) { S[v.dataset.shv] = !S[v.dataset.shv]; saveS(); if (Practice.cfg) Practice.cfg.peek = false; Practice.refreshView(); }
+  const pr = e.target.closest('[data-shp]'); if (pr) { const p = SH_PRESETS.find(x => x.k === pr.dataset.shp); [S.shHz, S.shPy, S.shTh] = p.v.map(Boolean); saveS(); if (Practice.cfg) Practice.cfg.peek = false; Practice.refreshView(); toast('โหมดฝึก: ' + p.label, 1400); }
+  const pk = e.target.closest('[data-peek]'); if (pk && Practice.cfg) { Practice.cfg.peek = pk.dataset.peek === '1'; Practice.refreshView(); }
+  const pl = e.target.closest('[data-shplay]'); if (pl && Practice.cfg) TTS.speak(Practice.cfg.target, accentPersonas(1)[0], { rate: +pl.dataset.shplay });
+});
+
+/* ======================= HSK 3–4 word lists (HSK 2.0) — the teacher picks new words from here ======================= */
+const HSK3 = '阿姨 矮 爱好 安静 把 办法 办公室 帮忙 饱 北方 被 鼻子 比较 比赛 必须 变化 表示 表演 别人 宾馆 冰箱 才 菜单 参加 草 层 差 超市 衬衫 成绩 城市 迟到 出现 除了 厨房 词语 聪明 打扫 打算 带 担心 蛋糕 当然 灯 地方 地铁 地图 电梯 电子邮件 动物 短 段 锻炼 多么 饿 耳朵 发烧 发现 方便 放心 附近 复习 干净 感冒 感兴趣 刚才 个子 根据 更 公斤 公园 故事 刮风 关系 关心 关于 国家 过去 还是 害怕 黑板 后来 护照 花 画 坏 欢迎 环境 换 回答 会议 或者 几乎 机会 记得 季节 检查 简单 见面 健康 讲 角 脚 接 街道 结婚 结束 节目 节日 解决 借 经常 经过 经理 久 旧 举行 句子 决定 可爱 渴 客人 空调 哭 裤子 筷子 蓝 离开 礼物 历史 脸 练习 辆 聊天 了解 邻居 留学 楼 绿 马上 满意 帽子 面包 明白 拿 奶奶 难过 年级 年轻 鸟 努力 爬山 盘子 胖 皮鞋 啤酒 瓶子 其实 其他 奇怪 骑 起飞 清楚 裙子 然后 热情 认为 认真 容易 如果 伞 上网 生气 声音 世界 试 瘦 叔叔 舒服 树 数学 刷牙 双 水平 司机 太阳 特别 疼 提高 体育 甜 同事 同意 头发 突然 图书馆 腿 完成 碗 忘记 为了 文化 习惯 洗手间 洗澡 相信 香蕉 像 小心 校长 新闻 新鲜 信用卡 行李箱 熊猫 需要 选择 要求 爷爷 一般 一边 一定 一共 一会儿 一样 一直 以前 音乐 银行 饮料 应该 影响 游戏 有名 遇到 愿意 月亮 着急 照顾 照片 照相机 中间 终于 重要 周末 主要 注意 字典 自己 总是 最近 作业 作用'.split(' ');
+const HSK4 = '爱情 安排 安全 按时 按照 包括 保护 保证 报名 抱歉 本来 笨 毕业 标准 表格 表扬 饼干 并且 不得不 不管 部分 擦 猜 材料 参观 差不多 尝 成功 成熟 成为 诚实 乘坐 吃惊 出差 出发 出生 窗户 从来 粗心 答案 打扮 打扰 打印 打折 打针 大概 大约 戴 当时 导游 到处 到底 道歉 得意 地点 地球 地址 调查 掉 丢 动作 堵车 肚子 对话 对面 儿童 发生 发展 法律 翻译 烦恼 反对 方法 方面 方向 房东 放弃 份 丰富 否则 符合 付款 负责 复杂 改变 干杯 感动 感觉 感情 感谢 高级 工资 功夫 共同 购物 够 估计 鼓励 故意 顾客 挂 关键 观众 管理 广告 逛 规定 国际 果汁 过程 海洋 害羞 寒假 汗 航班 好处 好像 号码 合格 合适 后悔 厚 互联网 互相 护士 怀疑 回忆 活动 活泼 获得 积极 积累 基础 激动 及时 即使 计划 记者 技术 既然 继续 寄 加班 家具 价格 坚持 减肥 减少 建议 将来 奖金 降低 交流 交通 郊区 骄傲 饺子 教育 接受 节约 结果 解释 尽管 紧张 进行 禁止 经济 经历 经验 精彩 景色 警察 竞争 竟然 镜子 究竟 举办 拒绝 距离 开玩笑 看法 考虑 烤鸭 科学 咳嗽 可怜 可惜 肯定 空气 恐怕 苦 宽 困 困难 扩大 辣 来不及 来得及 懒 浪费 浪漫 冷静 礼貌 理发 理解 理想 力气 厉害 例如 联系 凉快 零钱 另外 流利 流行 乱 律师 麻烦 马虎 毛巾 美丽 梦 迷路 密码 免费 民族 目的 耐心 难道 难受 内容 能力 年龄 农村 暖和 偶尔 排队 判断 陪 批评 皮肤 脾气 骗 乒乓球 平时 破 葡萄 普遍 普通话 其次 其中 气候 千万 签证 墙 敲 桥 巧克力 亲戚 轻松 情况 穷 区别 取 全部 缺点 缺少 却 确实 热闹 任何 任务 扔 仍然 日记 散步 森林 沙发 伤心 商量 稍微 社会 申请 深 甚至 生活 生命 剩 失败 失望 师傅 十分 实际 实在 使用 世纪 是否 适合 适应 收入 收拾 首都 首先 受不了 售货员 输 熟悉 数量 帅 顺便 顺利 说明 速度 塑料袋 酸 随便 随着 所有 抬 态度 谈 弹钢琴 汤 糖 躺 趟 讨论 讨厌 特点 提供 提前 提醒 条件 停止 挺 通过 通知 同情 推 推迟 脱 袜子 完全 往往 网站 危险 味道 温度 文章 污染 无聊 无论 误会 吸引 咸 现金 羡慕 相反 相同 香 详细 响 消息 小吃 小伙子 小说 笑话 效果 辛苦 心情 信心 兴奋 醒 幸福 性格 修理 许多 学期 压力 牙膏 严格 严重 研究 盐 眼镜 演出 演员 阳光 养成 样子 邀请 要是 钥匙 也许 叶子 一切 以为 艺术 意见 因此 引起 印象 赢 永远 勇敢 优点 优秀 幽默 尤其 由于 邮局 友好 友谊 有趣 于是 愉快 羽毛球 语法 语言 预习 原来 原谅 原因 约会 阅读 允许 杂志 咱们 暂时 脏 责任 增加 招聘 真正 整理 正常 正好 正确 正式 证明 支持 知识 直接 值得 职业 植物 只好 只要 至少 质量 周围 主意 祝贺 著名 专门 专业 赚 准确 准时 仔细 自然 自信 总结 租 尊重 座位'.split(' ');
+const HSK_SET3 = new Set(HSK3), HSK_SET4 = new Set(HSK4);
+function hskLevel(w) { return HSK_SET3.has(w) ? '3' : HSK_SET4.has(w) ? '4' : ''; }
+function shuffleR(arr, r = Math.random) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function hskCands(n = 24) {
+  let seen = new Set(store.get('hskSeen', []));
+  let p3 = HSK3.filter(w => !seen.has(w)), p4 = HSK4.filter(w => !seen.has(w));
+  if (p3.length + p4.length < n) { store.set('hskSeen', []); p3 = HSK3; p4 = HSK4; }
+  return shuffleR(shuffleR(p3).slice(0, n / 2).concat(shuffleR(p4).slice(0, n / 2)));
+}
+function markSeen(w) { const s = store.get('hskSeen', []); if (!s.includes(w)) { s.push(w); store.set('hskSeen', s.slice(-900)); } }
+
+/* ======================= 100 picture scenes (drawn locally, no internet needed) =======================
+   Each scene knows exactly what is inside it (ground truth) so the teacher can check your description. */
+const PIC_SET = [
+  { zh:'公园', th:'สวนสาธารณะ', bg:['#bfe6ff','#9bd47a'], h:110, items:[['🌳','一棵大树'],['🐕','一只小狗在跑'],['🪁','天上有一个风筝',1],['🚴','有人在骑自行车'],['🧺','草地上有一个野餐篮'],['🪑','有一把长椅'],['🌷','地上开着很多花'],['🐦','小鸟在天上飞',1],['⚽','草地上有一个足球'],['🍦','有一个冰淇淋']] },
+  { zh:'厨房', th:'ห้องครัว', bg:['#f6e7c8','#d9b98a'], h:130, items:[['🍳','锅里在煎鸡蛋'],['🔪','一把刀'],['🥕','几根胡萝卜'],['🍅','几个西红柿'],['👩‍🍳','妈妈在做饭'],['🥛','一杯牛奶'],['🍞','一个面包'],['🧂','一瓶盐'],['🍚','一碗米饭'],['🍎','一个苹果']] },
+  { zh:'海边', th:'ชายทะเล', bg:['#9fd8ff','#f3d9a0'], h:120, items:[['🌊','海浪很大'],['🏄','有人在冲浪'],['⛱️','沙滩上有一把太阳伞'],['🦀','沙滩上有一只螃蟹'],['🐚','沙滩上有贝壳'],['⛵','海上有一条小船',1],['🕶️','一副太阳镜'],['🏊','有人在游泳'],['🥥','一个椰子'],['🐬','海里有一只海豚']] },
+  { zh:'教室', th:'ห้องเรียน', bg:['#e8f0e0','#c9b28f'], h:125, items:[['👩‍🏫','老师在上课'],['📚','桌子上有很多书'],['✏️','一支铅笔'],['📝','学生在写作业'],['🧑‍🎓','一个学生'],['🖥️','一台电脑'],['🎒','一个书包'],['📏','一把尺子'],['🌍','一个地球仪'],['⏰','一个闹钟']] },
+  { zh:'超市', th:'ซูเปอร์มาร์เก็ต', bg:['#eef3f8','#cfd8e0'], h:125, items:[['🛒','一辆购物车'],['🍌','一把香蕉'],['🍇','一串葡萄'],['🥚','一盒鸡蛋'],['🧀','一块奶酪'],['🍞','面包'],['🥤','一瓶饮料'],['💳','有人用信用卡付钱'],['🧾','一张小票'],['🛍️','一个购物袋']] },
+  { zh:'办公室', th:'ออฟฟิศ', bg:['#e9eef3','#b8c2cc'], h:130, items:[['💻','一台笔记本电脑'],['☎️','一部电话'],['📊','一张会议图表'],['👔','一位经理'],['☕','一杯咖啡'],['🗂️','很多文件'],['🖨️','一台打印机'],['📅','一本日历'],['🪴','一盆植物'],['⌚','一块手表']] },
+  { zh:'餐厅', th:'ร้านอาหาร', bg:['#fbe3d0','#c99a6e'], h:130, items:[['🍜','一碗面条'],['🥟','一盘饺子'],['🥢','一双筷子'],['🍵','一杯茶'],['🧑‍🍳','厨师在做菜'],['🍗','一个鸡腿'],['🌶️','辣椒，菜很辣'],['🍰','一块蛋糕'],['🍷','一杯酒'],['💰','有人在付钱']] },
+  { zh:'火车站', th:'สถานีรถไฟ', bg:['#dfe9f5','#a9a9a9'], h:120, items:[['🚄','一列高铁'],['🧳','一个行李箱'],['🎫','一张火车票'],['🕒','钟显示三点'],['🧍','有人在排队'],['🗺️','一张地图'],['🚕','一辆出租车'],['🥪','一个三明治'],['👮','一个警察'],['📱','有人在看手机']] },
+  { zh:'医院', th:'โรงพยาบาล', bg:['#eaf6f6','#cfe3e3'], h:130, items:[['👨‍⚕️','一位医生'],['👩‍⚕️','一位护士'],['💊','一些药'],['🌡️','体温计，有人发烧了'],['🩺','一个听诊器'],['🛏️','一张病床'],['🚑','一辆救护车'],['🤧','有人感冒了'],['💉','护士在打针'],['🩹','一个创可贴']] },
+  { zh:'卧室', th:'ห้องนอน', bg:['#e6e0f5','#b9a7d6'], h:135, items:[['🛏️','一张床'],['😴','有人在睡觉'],['⏰','闹钟响了'],['👕','一件衬衫'],['🧸','一只玩具熊'],['💡','一盏灯'],['📖','一本小说'],['🪟','一扇窗户'],['👟','一双运动鞋'],['🐱','一只猫在床上']] },
+  { zh:'客厅', th:'ห้องนั่งเล่น', bg:['#f5ecd9','#c8a77e'], h:135, items:[['🛋️','一个沙发'],['📺','电视在放节目'],['🐈','一只猫'],['🎮','有人在玩游戏'],['🍿','一桶爆米花'],['🖼️','墙上有一张画'],['🪴','一盆花'],['👨‍👩‍👧','一家人在聊天'],['🎹','一架钢琴'],['🕰️','一个钟']] },
+  { zh:'机场', th:'สนามบิน', bg:['#cfe8ff','#b5b5b5'], h:115, items:[['✈️','天上有一架飞机',1],['🧳','一个行李箱'],['🛂','有人在检查护照'],['🎟️','一张登机牌'],['👩‍✈️','一位女飞行员'],['☕','一杯咖啡'],['🧍‍♀️','一个女孩在等飞机'],['🛄','有人在取行李'],['📢','机场在广播'],['🕗','航班推迟了']] },
+  { zh:'生日聚会', th:'งานวันเกิด', bg:['#ffe3f1','#e7b9d2'], h:130, items:[['🎂','一个生日蛋糕'],['🎈','很多气球',1],['🎁','一份礼物'],['🕯️','几根蜡烛'],['🎉','大家很开心'],['🥳','有人过生日'],['🍕','一个比萨饼'],['🎵','大家在唱歌'],['📸','有人在照相'],['🥤','几杯饮料']] },
+  { zh:'雪地', th:'ลานหิมะ', bg:['#dbe8f3','#ffffff'], h:115, items:[['⛄','一个雪人'],['❄️','天上在下雪',1],['🧣','一条围巾'],['🧤','一双手套'],['🛷','一个雪橇'],['⛷️','有人在滑雪'],['🌲','一棵松树'],['🏠','一座房子'],['☕','一杯热巧克力'],['🐧','一只企鹅']] },
+  { zh:'农村', th:'ชนบท', bg:['#cdeeff','#b7d77a'], h:110, items:[['🐄','一头牛'],['🐖','一头猪'],['🐓','一只公鸡'],['🌾','一片稻田'],['🚜','一辆拖拉机'],['🏡','一座农村的房子'],['👨‍🌾','一位农民在干活'],['🐑','一只羊'],['🌻','几朵向日葵'],['⛰️','远处有山',1]] },
+  { zh:'动物园', th:'สวนสัตว์', bg:['#d4f0ff','#a8d58c'], h:115, items:[['🐼','一只熊猫'],['🐘','一头大象'],['🦒','一只长颈鹿'],['🐒','一只猴子'],['🦁','一只狮子'],['🐯','一只老虎'],['🦓','一匹斑马'],['🐧','几只企鹅'],['🎈','一个气球',1],['📷','游客在拍照']] },
+  { zh:'图书馆', th:'ห้องสมุด', bg:['#efe6d6','#b08d62'], h:130, items:[['📚','书架上有很多书'],['🤫','要保持安静'],['👓','一副眼镜'],['📖','有人在看书'],['💻','一台电脑'],['🪑','一把椅子'],['📝','有人在做笔记'],['💡','一盏台灯'],['📰','一份报纸'],['🧑‍💻','有人在上网']] },
+  { zh:'健身房', th:'ฟิตเนส', bg:['#e3e7ee','#7d8794'], h:130, items:[['🏋️','有人在举重'],['🏃','有人在跑步'],['🚴','有人在骑健身车'],['🧘','有人在做瑜伽'],['💧','一瓶水'],['🎧','一副耳机'],['⏱️','一个秒表'],['🥊','一副拳击手套'],['😓','有人出了很多汗'],['🏀','一个篮球']] },
+  { zh:'下雨的街道', th:'ถนนตอนฝนตก', bg:['#a9b4c2','#6f7a86'], h:115, items:[['🌧️','天上在下雨',1],['☂️','有人打着伞'],['🚗','一辆汽车'],['🚌','一辆公共汽车'],['🚦','一个红绿灯'],['🏪','一家便利店'],['🛵','一辆摩托车'],['🐕','一只小狗'],['💦','地上有很多水'],['🏢','一座高楼']] },
+  { zh:'城市夜景', th:'เมืองยามค่ำคืน', bg:['#1d2a4a','#3a3a52'], h:120, items:[['🌙','天上有月亮',1],['⭐','天上有星星',1],['🏙️','城市的高楼'],['🎆','天上在放烟花',1],['🍢','夜市小吃'],['🚕','一辆出租车'],['💡','路灯亮了'],['🎤','有人在唱卡拉OK'],['🍺','一杯啤酒'],['👫','一对情侣在散步']] }
+];
+const PIC_AIR = [[60, 42], [180, 36], [300, 48]];
+const PIC_GROUND = [[55, 150], [145, 172], [235, 150], [318, 172], [95, 212], [200, 214], [298, 212]];
+function rngSeed(seed) { let s = (seed >>> 0) || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
+const PICS = (() => {
+  const out = [];
+  PIC_SET.forEach((st, si) => {
+    const seen = new Set(); let tries = 0, made = 0;
+    while (made < 5 && tries < 500) {
+      tries++;
+      const r = rngSeed(si * 7919 + tries * 104729 + 17);
+      const n = 5 + (made % 3);                                       // 5, 6 or 7 things per picture
+      let pick = [], air = 0;
+      for (const k of shuffleR(st.items.map((_, i) => i), r)) { const isAir = !!st.items[k][2]; if (isAir && air >= 2) continue; if (isAir) air++; pick.push(k); if (pick.length >= n) break; }
+      const sig = pick.slice().sort((a, b) => a - b).join(',');
+      if (seen.has(sig)) continue; seen.add(sig);
+      const g = shuffleR(PIC_GROUND, r), a = shuffleR(PIC_AIR, r); let gi = 0, ai = 0;
+      const items = pick.map(k => { const it = st.items[k]; const pos = it[2] ? a[ai++] : g[gi++]; return { e: it[0], zh: it[1], x: pos[0], y: pos[1], size: 40 + Math.floor(r() * 12) }; });
+      out.push({ s: si, items }); made++;
+    }
+  });
+  return out;
+})();
+function picSVG(pc) {
+  const st = PIC_SET[pc.s];
+  return `<svg viewBox="0 0 360 240" class="picsvg" role="img" aria-label="${esc(st.th)}"><rect width="360" height="240" fill="${st.bg[0]}"/><rect y="${st.h}" width="360" height="${240 - st.h}" fill="${st.bg[1]}"/>`
+    + pc.items.slice().sort((a, b) => a.y - b.y).map(it => `<text x="${it.x}" y="${it.y}" font-size="${it.size}" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">${it.e}</text>`).join('') + `</svg>`;
+}
+function picPrompt(pc) {
+  const st = PIC_SET[pc.s];
+  return `You are a warm, precise Mandarin teacher for a Thai learner (around HSK 3, aiming for HSK 4). The learner looked at a picture and described it in Chinese (speech-recognised; may contain Thai/English words, hesitations, mis-heard words).
+THE PICTURE (ground truth — it contains ONLY these things): setting = ${st.zh} (${st.th}); items = ${pc.items.map(i => i.zh).join('；')}.
+Judge the description against the picture: accuracy, amount of detail, grammar, naturalness.
+${TEACHER_RULES}
+Also return:
+- covered: picture items the learner mentioned (use the ground-truth wording)
+- missed: important picture items they did not mention (zh, pinyin with tone marks, Thai)
+- wrong_facts: things they said that are NOT in the picture or are wrong (said = their words, fix_th = what the picture really shows, in Thai)
+- model_desc: a natural 4-6 sentence description of THIS picture at HSK 3-4 level, using 有/在/正在/旁边/前面/上面/里/看起来/我觉得
+- patterns: 3 sentence patterns that are useful for describing pictures, each with an example about this picture
+- vocab: 6-10 words from this picture worth learning (prefer HSK 3-4), hsk = "3", "4" or "other"
+- scores 0-100: detail, grammar, natural
+Return ONLY JSON: {"covered":[""],"missed":[{"zh":"","py":"","th":""}],"wrong_facts":[{"said":"","fix_th":""}],"model_desc":{"zh":"","py":"","th":""},"patterns":[{"zh":"","th":"","ex":""}],"vocab":[{"h":"","p":"","t":"","hsk":"","why_th":""}],"scores":{"detail":0,"grammar":0,"natural":0},
+${ANALYSIS_SCHEMA}}`;
+}
+function bankAdd(list) {
+  const bank = store.get('vocab4', {});
+  (list || []).forEach(v => { if (!v || !v.h) return; const old = bank[v.h] || {}; bank[v.h] = { p: v.p || old.p || '', t: v.t || old.t || '', why: v.why_th || v.why || old.why || '', hsk: hskLevel(v.h) || v.hsk || old.hsk || '' }; });
+  store.set('vocab4', bank);
+}
+
+/* ======================= Picture description practice ======================= */
+const Pic = {
+  i: 0, rec: false, busy: false,
+  open(i) { this.abort(); this.i = ((i == null ? this.nextUnseen() : i) + PICS.length) % PICS.length; store.set('picLast', this.i); this.render(); show('pic'); },
+  nextUnseen() { const done = store.get('picDone', {}); const left = PICS.map((_, k) => k).filter(k => done[k] == null && k !== this.i); const pool = left.length ? left : PICS.map((_, k) => k).filter(k => k !== this.i); return pool[Math.floor(Math.random() * pool.length)]; },
+  render() {
+    const pc = PICS[this.i], st = PIC_SET[pc.s], done = store.get('picDone', {});
+    $('#picProg').textContent = `ทำแล้ว ${Object.keys(done).length}/${PICS.length}`;
+    $('#picTitle').innerHTML = `<b>รูปที่ ${this.i + 1}/${PICS.length}</b> · <span class="zh">${esc(st.zh)}</span> · ${esc(st.th)}${done[this.i] != null ? ` <span class="badge good">เคยทำ · ${done[this.i]}</span>` : ''}`;
+    $('#picStage').innerHTML = picSVG(pc);
+    $('#picWords').innerHTML = pc.items.map(it => `<button class="pw" data-say="${esc(it.zh)}">${it.e} <span class="zh">${esc(it.zh)}</span></button>`).join('');
+    $('#picWordsBox').open = false;
+    $('#picOut').innerHTML = ''; $('#picLive').textContent = ''; this.ui();
+  },
+  abort() { if (this.rec) { Mic.cancel(); this.rec = false; this.ui(); } },
+  ui() { const b = $('#picMic'); if (!b) return; b.classList.toggle('rec', this.rec); b.querySelector('.pl').textContent = this.rec ? '■ หยุด แล้วตรวจข้อความ' : '🎙 กดแล้วพูดอธิบายรูป'; },
+  async toggle() {
+    if (busy.recording || Practice.rec || Review.patching) return toast('ไมค์กำลังใช้งานอยู่');
+    if (this.busy) return toast('ครูกำลังตรวจอยู่ รอสักครู่');
+    if (!this.rec) {
+      TTS.stop();
+      if (Mic.mode() === 'none') { toast('เบราว์เซอร์นี้ถอดเสียงไม่ได้ — พิมพ์แทน'); return Review.open('', null, '', 'pic'); }
+      this.rec = true; this.ui();
+      try { await Mic.begin(Mic.mode() === 'whisper' ? null : S.srLang, t => { $('#picLive').textContent = t; }); }
+      catch (e) { this.rec = false; this.ui(); micError(e); }
+    } else {
+      this.rec = false; this.ui(); $('#picMic').disabled = true; $('#picLive').innerHTML = '<span class="spin"></span> กำลังถอดเสียง…';
+      const r = await Mic.end(); $('#picMic').disabled = false; $('#picLive').textContent = '';
+      Review.open(r.text, r.audioUrl, r.text ? '' : sttProblem(), 'pic');
+    }
+  },
+  async submit(text, audioUrl) {
+    closeSheet('sheetReview'); text = (text || '').trim(); if (!text) return;
+    const i = this.i, pc = PICS[i];
+    this.busy = true;
+    $('#picOut').innerHTML = `<div class="card" style="margin-top:12px"><div class="lab">🗣️ คุณอธิบายว่า</div><div class="hl">${esc(text)}</div><div class="muted" style="margin-top:8px"><span class="spin"></span> ครูกำลังตรวจการอธิบายรูปของคุณ…</div></div>`;
+    try {
+      const a = await AI.chat([{ role: 'system', content: picPrompt(pc) }, { role: 'user', content: 'Learner description:\n' + text }], { temperature: 0.4, timeout: 60000 });
+      if (this.i !== i) return;
+      const an = normAnalysis(a.analysis, text) || { segs: [], missing: [], score: 0, status: 'ok', meaning: '', natural: null, comment: '' };
+      const sc = a.scores || {};
+      const parts = ['detail', 'grammar', 'natural'].map(k => Math.max(0, Math.min(100, Math.round(+sc[k] || 0))));
+      const total = parts.some(Boolean) ? Math.round((parts[0] + parts[1] + parts[2] + an.score) / 4) : an.score;
+      const voc = (Array.isArray(a.vocab) ? a.vocab : []).filter(v => v && v.h).map(v => ({ ...v, hsk: hskLevel(v.h) || v.hsk || '' }));
+      bankAdd(voc);
+      const done = store.get('picDone', {}); done[i] = total; store.set('picDone', done);
+      this.show({ text, audioUrl, an, a, parts, total, voc });
+    } catch (e) {
+      if (this.i !== i) return;
+      $('#picOut').innerHTML = `<div class="badbox">ตรวจไม่ได้: ${esc(e.message)}</div><button class="btn sm" id="picRetry" style="margin-top:8px">🔄 ลองใหม่</button>`;
+      $('#picRetry').onclick = () => this.submit(text, audioUrl);
+    } finally { this.busy = false; }
+  },
+  show(r) {
+    const { an, a, parts, total, voc } = r;
+    const col = total >= 80 ? 'var(--ok)' : total >= 55 ? 'var(--warn)' : 'var(--bad)';
+    const bar = (l, v) => `<div class="scl"><span>${l}</span><div class="bar"><i style="width:${v}%;background:${v >= 80 ? 'var(--ok)' : v >= 55 ? 'var(--warn)' : 'var(--bad)'}"></i></div><b>${v}</b></div>`;
+    const list = (arr) => Array.isArray(arr) ? arr : [];
+    const md = a.model_desc && a.model_desc.zh ? a.model_desc : null;
+    $('#picOut').innerHTML = `
+      <div class="card score" style="margin-top:12px"><div class="ring" style="background:conic-gradient(${col} ${total * 3.6}deg,var(--line) 0)"><span>${total}</span></div>
+        <div style="flex:1">${bar('รายละเอียด', parts[0])}${bar('ไวยากรณ์', parts[1])}${bar('ความเป็นธรรมชาติ', parts[2])}</div></div>
+      <div class="card tcard"><div class="lab" style="margin-top:0">🗣️ คุณอธิบายว่า</div><div class="hl">${an.segs.length ? segHTML(an.segs) : esc(r.text)}</div>${LEGEND}
+        ${r.audioUrl ? `<audio controls src="${r.audioUrl}" style="width:100%;height:34px;margin-top:6px"></audio>` : ''}
+        ${an.meaning ? `<div class="mean">🇹🇭 <b>ความหมายที่คุณพูด:</b> ${esc(an.meaning)}</div>` : ''}
+        ${an.segs.some(s => s.k !== 'ok') ? `<div class="lab">🔍 จุดที่ต้องแก้</div>${fixList(an.segs)}` : ''}
+        ${an.natural ? `<div class="better"><div class="lab" style="margin:0 0 4px">✅ ประโยคของคุณ แบบที่คนจีนพูด</div><div class="zhb">${esc(an.natural.zh)}</div><div class="pyb">${esc(an.natural.py)}</div><div class="thb">${esc(an.natural.th)}</div>${accentBar(an.natural.zh)}</div>` : ''}
+        ${an.comment ? `<div class="muted" style="margin-top:8px">💬 ${esc(an.comment)}</div>` : ''}</div>
+      <div class="card tcard"><b>🖼️ เทียบกับรูป</b>
+        ${list(a.covered).length ? `<div class="lab">✅ สิ่งที่คุณพูดถึงแล้ว</div><div>${list(a.covered).map(c => `<span class="pill g zh" style="display:inline-block;margin:2px">${esc(c)}</span>`).join('')}</div>` : ''}
+        ${list(a.missed).length ? `<div class="lab">➕ สิ่งในรูปที่ยังไม่ได้พูดถึง</div>${list(a.missed).map(m => `<div class="miss"><span class="zh" style="font-size:17px">${esc(m.zh)}</span> <span class="pyb">${esc(m.py || '')}</span> = ${esc(m.th || '')}</div>`).join('')}` : ''}
+        ${list(a.wrong_facts).length ? `<div class="lab">❌ พูดไม่ตรงกับรูป</div>${list(a.wrong_facts).map(w => `<div class="fix"><span class="n">!</span><div><span class="zhf"><del>${esc(w.said)}</del></span> — ${esc(w.fix_th || '')}</div></div>`).join('')}` : ''}</div>
+      ${md ? `<div class="card tcard"><b>🌟 ตัวอย่างการอธิบายรูปนี้ (ระดับ HSK 3–4)</b><div class="zhb" style="margin-top:6px">${esc(md.zh)}</div><div class="pyb">${esc(md.py || '')}</div><div class="thb">${esc(md.th || '')}</div>${accentBar(md.zh)}
+        <button class="btn sm" style="margin-top:8px" data-shadow="${esc(md.zh)}" data-py="${esc(md.py || '')}" data-th="${esc(md.th || '')}">🎙 ฝึกพูดตามตัวอย่างนี้</button></div>` : ''}
+      ${list(a.patterns).length ? `<div class="card tcard"><b>🧩 รูปประโยคที่ใช้อธิบายรูปได้</b>${list(a.patterns).map(p => `<div class="fix f-foreign"><span class="n">•</span><div><span class="zhf">${esc(p.zh)}</span> — ${esc(p.th || '')}${p.ex ? `<div class="zh" style="margin-top:2px">${esc(p.ex)} <button class="mini" data-say="${esc(p.ex)}">▶</button></div>` : ''}</div></div>`).join('')}</div>` : ''}
+      <div class="sec">📖 คำศัพท์จากรูปนี้ — แตะเพื่อฟัง ดูตัวอย่าง แต่งประโยค และจำไว้ในคลัง</div>
+      <div>${voc.length ? voc.map(v => vocabChip(v.h, v)).join('') : '<span class="muted">ไม่มีคำศัพท์</span>'}</div>
+      <div class="row" style="margin-top:14px"><button class="btn ghost" id="picAgain">🔁 อธิบายรูปนี้อีกครั้ง</button><button class="btn" id="picNext2">➡️ รูปใหม่</button></div>`;
+    $('#picAgain').onclick = () => { $('#picOut').innerHTML = ''; window.scrollTo(0, 0); };
+    $('#picNext2').onclick = () => this.open(null);
+  }
+};
+
+/* ======================= History ======================= */
+function renderHistory(tab = 'h') {
+  document.querySelectorAll('#history .seg button').forEach(b => b.classList.toggle('sel', b.dataset.tab === tab));
+  if (tab === 'h') {
+    const his = store.get('history4', []);
+    $('#hisBody').innerHTML = his.length ? his.map((h, i) => { const p = PERSONAS.find(x => x.id === h.persona) || {}; const sc = scoreOf(h);
+      return `<button class="card hist" style="width:100%" data-his="${i}"><span><b>${esc(p.name || '')} · ${esc(p.city || '')}</b><br><span class="muted">${new Date(h.date).toLocaleString('th-TH')} · ${h.turns.length} ประโยค</span></span><b>${sc == null ? '–' : sc}</b></button>`; }).join('')
+      + `<button class="btn ghost" id="btnClearHis" style="margin-top:10px">🗑 ล้างประวัติทั้งหมด</button>` : '<div class="card muted">ยังไม่มีประวัติ</div>';
+    const c = $('#btnClearHis'); if (c) c.onclick = () => { if (confirm('ล้างประวัติทั้งหมด?')) { store.set('history4', []); renderHistory('h'); } };
+  } else {
+    const bank = store.get('vocab4', {}), ks = Object.keys(bank);
+    $('#hisBody').innerHTML = ks.length ? `<div class="muted">คำศัพท์ที่เจอในบทสนทนาของคุณ — แตะเพื่อฝึก</div><div>${ks.map(k => vocabChip(k, bank[k])).join('')}</div><button class="btn ghost" id="btnClearV" style="margin-top:10px">🗑 ล้างคลังคำศัพท์</button>` : '<div class="card muted">ยังไม่มีคำศัพท์</div>';
+    const c = $('#btnClearV'); if (c) c.onclick = () => { if (confirm('ล้างคลังคำศัพท์?')) { store.set('vocab4', {}); renderHistory('v'); } };
+  }
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-his]'); if (b) { const h = store.get('history4', [])[+b.dataset.his]; if (h) { renderReport(h); show('report'); } }
+  const t = e.target.closest('#history .seg button'); if (t) renderHistory(t.dataset.tab);
+});
+
+/* ======================= Setup card (Groq key) + Settings ======================= */
+/* why can't the browser reach Groq? (no-cors probe: rejects = network blocked, resolves = reachable but the reply was not usable) */
+async function netDiagMsg() {
+  if (!navigator.onLine) return 'เครื่องไม่ได้ต่ออินเทอร์เน็ต';
+  try { await fetch('https://api.groq.com/openai/v1/models', { mode: 'no-cors', cache: 'no-store' }); }
+  catch (e) { return 'เครือข่ายนี้เข้าถึง api.groq.com ไม่ได้เลย — มักเกิดจาก Wi-Fi/VPN/ไฟร์วอลล์บริษัทบล็อกบริการ AI (โค้ดแก้ไม่ได้) · ลองต่อ hotspot มือถือหรือเน็ตบ้าน แล้วกด “ลองใหม่”'; }
+  return 'เบราว์เซอร์ส่งคำขอถึงปลายทางได้ แต่คำตอบถูกบล็อก (เครือข่ายบริษัทอาจดักแล้วตอบหน้า block แทน Groq หรือเปิดจากไฟล์ในเครื่อง file://) · ลอง (1) ต่อ hotspot มือถือ (2) เปิดผ่านลิงก์ GitHub Pages';
+}
+async function testGroq(key) {
+  let found;
+  try { found = await detectGroqModels(key); }
+  catch (e) { if (!e.net) throw e; found = { chat: GROQ.models.slice(), stt: GROQ.sttModels.slice(), net: true }; }
+  if (!found.chat.length) throw new Error('key นี้ไม่มีโมเดลแชทที่ใช้ได้');
+  let lastErr = null;
+  for (const model of found.chat) {
+    const body = { model, messages: [{ role: 'user', content: 'Reply with JSON {"zh":"你好"}' }], max_completion_tokens: 200 };
+    if (/gpt-oss/i.test(model)) body.reasoning_effort = 'low';
+    let r;
+    try { r = await fetch(GROQ.chat, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key }, body: JSON.stringify(body) }); }
+    catch (e) { throw new Error(await netDiagMsg()); }
+    if (r.ok) { const rest = found.chat.filter(m => m !== model); return { chat: [model, ...rest], stt: found.stt }; }
+    const d = await errDetail(r); lastErr = new Error(`${model}: ${explainHttp(r.status)}${d ? ' — ' + d : ''}`);
+    if (r.status === 401 || r.status === 403) { lastErr = new Error(`Groq key ใช้ไม่ได้ (${explainHttp(r.status)}) — key อาจถูกลบ/หมดอายุ ให้สร้าง key ใหม่แล้ววางด้านล่าง`); break; }
+  }
+  throw lastErr || new Error('ทดสอบไม่ผ่าน');
+}
+async function connectGroq(key) {
+  const m = await testGroq(key);
+  S.groqKey = key; S.groqModels = m.chat; S.groqStt = m.stt; S.useFree = false; saveS();
+  AI.freeDead = false; AI.stats.fail = 0; AI.stats.lastErr = ''; Mic.srBroken = false;
+  return m;
+}
+async function startConn(key = S.groqKey, custom = !!S.customKey) {
+  AI.conn = { state: 'checking' }; if ($('#home').classList.contains('on')) renderHome();
+  try { const m = await connectGroq(key); S.customKey = custom; saveS(); AI.conn = { state: 'ok', model: m.chat[0] }; }
+  catch (e) { AI.conn = { state: 'fail', msg: e.message }; }
+  if ($('#home').classList.contains('on')) renderHome();
+  return AI.conn.state === 'ok';
+}
+function renderSetup() {
+  const el = $('#setupCard'), c = AI.conn || {};
+  const src = S.customKey ? 'key ที่คุณใส่เอง' : 'key ที่ฝังไว้ในแอป';
+  if (c.state === 'ok') { el.innerHTML = `<div class="okbox">✅ เชื่อม Groq แล้ว (${src}) · โมเดล <b>${esc(c.model || '')}</b> · ไม่ต้องใส่ key ซ้ำ</div>`; return; }
+  if (c.state !== 'fail') { el.innerHTML = `<div class="infobox"><span class="spin"></span> กำลังเชื่อม Groq (${src})…</div>`; return; }
+  el.innerHTML = `<div class="card setup"><b>⚠️ เชื่อม Groq ไม่ได้</b><div style="color:var(--bad);margin-top:4px;font-size:14px">${esc(c.msg || '')}</div>
+    <ol><li>ใช้ Wi-Fi/VPN บริษัทอยู่ → ต่อ hotspot มือถือหรือเน็ตบ้าน แล้วกด “ลองใหม่”</li><li>เปิดจากไฟล์ในเครื่อง (file://) → ลองเปิดผ่านลิงก์ GitHub Pages</li><li>key ถูกลบ/หมดอายุ → วาง key ใหม่ด้านล่าง</li></ol>
+    <button class="btn sm" id="btnRetryConn">🔄 ลองใหม่</button>
+    <div class="row" style="margin-top:8px"><input id="setupKey" type="password" placeholder="gsk_... (ถ้าต้องการเปลี่ยน key)" style="flex:3"><button class="btn sm ghost" id="btnSetupKey" style="flex:1">ใช้ key นี้</button></div>
+    ${S.customKey && EMBED_GROQ ? '<button class="btn sm ghost" id="btnUseEmbed" style="margin-top:8px">↩️ กลับไปใช้ key ที่ฝังในแอป</button>' : ''}
+    <div id="setupMsg" class="muted" style="margin-top:6px"></div></div>`;
+  $('#btnRetryConn').onclick = () => startConn();
+  $('#btnSetupKey').onclick = async () => {
+    const k = $('#setupKey').value.trim(); if (!k) return;
+    $('#setupMsg').innerHTML = '<span class="spin"></span> กำลังทดสอบ…';
+    const old = S.groqKey;
+    if (!(await startConn(k, true))) { S.groqKey = old; saveS(); }
+  };
+  const ue = $('#btnUseEmbed'); if (ue) ue.onclick = () => { S.customKey = false; S.groqKey = EMBED_GROQ; S.groqModels = []; saveS(); startConn(EMBED_GROQ, false); };
+}
+function renderSettings() {
+  const tg = (k, label, sub) => `<div class="set"><label>${label}${sub ? `<div class="muted">${sub}</div>` : ''}</label><button class="tg ${S[k] ? 'on' : ''}" data-tg="${k}"></button></div>`;
+  $('#setIn').innerHTML = `<h3>⚙️ ตั้งค่า <button class="ib" data-close>✕</button></h3>
+    <div class="sec">🤖 สมอง AI (สลับให้อัตโนมัติถ้าตัวแรกล่ม)</div>
+    <div class="set" style="display:block"><label>Groq API key (แนะนำ · ฟรี · ใช้ทั้งคุยและถอดเสียง)</label><input type="password" data-in="groqKey" value="${esc(S.customKey ? S.groqKey : '')}" placeholder="ว่าง = ใช้ key ที่ฝังในแอป · หรือวาง gsk_... ของคุณเอง"></div>
+    <div class="set" style="display:block"><label>OpenAI API key (ไม่บังคับ)</label><input type="password" data-in="openaiKey" value="${esc(S.openaiKey)}" placeholder="sk-..."></div>
+    ${tg('useFree', 'ใช้ AI ฟรีแบบไม่ใช้ key (Pollinations) เป็นตัวสำรอง', 'มักขึ้น HTTP 402/502 — ไม่ค่อยเสถียร')}
+    <details><summary>กำหนดเอง (OpenAI-compatible endpoint)</summary>
+      <input data-in="custEp" value="${esc(S.custEp)}" placeholder="https://…/v1/chat/completions" style="margin-top:6px"><input data-in="custModel" value="${esc(S.custModel)}" placeholder="model" style="margin-top:6px"><input type="password" data-in="custKey" value="${esc(S.custKey)}" placeholder="key" style="margin-top:6px"></details>
+    <button class="btn sm ghost" id="btnTestAI" style="margin-top:8px">ทดสอบ AI</button> <span id="aiTest" class="muted"></span>
+    <div class="sec">🎙 การถอดเสียงของคุณ</div>
+    <div class="set"><label>วิธีถอดเสียง</label><select data-sel="stt"><option value="auto" ${S.stt === 'auto' ? 'selected' : ''}>อัตโนมัติ: ฟังทั้งประโยคแล้วถอดทีเดียว (Whisper) ถ้ามี key</option><option value="browser" ${S.stt === 'browser' ? 'selected' : ''}>เบราว์เซอร์ (เห็นคำทันที แต่ทีละภาษา)</option></select></div>
+    <div class="set"><label>ภาษาสำหรับโหมดเบราว์เซอร์</label><select data-sel="srLang"><option value="zh-CN" ${S.srLang === 'zh-CN' ? 'selected' : ''}>จีนกลาง (简体)</option><option value="zh-TW" ${S.srLang === 'zh-TW' ? 'selected' : ''}>จีนไต้หวัน (繁體)</option></select></div>
+    ${tg('review', 'ตรวจ/แก้ข้อความก่อนส่งทุกครั้ง', 'แนะนำให้เปิด — แก้คำพ้องเสียงก่อนส่งได้')}
+    ${tg('record', 'อัดเสียงไว้ฟังตอนดูผล', 'เก็บในหน่วยความจำชั่วคราว ลบอัตโนมัติ')}
+    ${tg('saveHistory', 'เก็บประวัติ (ข้อความเท่านั้น)')}
+    <button class="btn sm ghost" id="btnTestMic">ทดสอบไมค์ + ถอดเสียง (พูด 4 วินาที)</button> <span id="micTest" class="muted"></span>
+          <div class="sec">🔊 เสียงครู (หญิง 1 เสียง · ชาย 1 เสียง)</div>
+      ${PERSONAS.map(p => { const k = p.g === 'm' ? 'voiceM' : 'voiceF'; return `<div class="set"><label>${p.g === 'f' ? '👩' : '👨'} <span class="zh">${p.name}</span> — ${p.g === 'f' ? 'เสียงผู้หญิง' : 'เสียงผู้ชาย'}<div class="muted">ใช้อยู่: ${esc(TTS.label(p))}</div></label><select data-voice="${k}" style="max-width:52%"><option value="">อัตโนมัติ (แนะนำ)</option>${TTS.voices.map(v => `<option value="${esc(v.name)}" ${S[k] === v.name ? 'selected' : ''}>${esc(TTS.short(v.name))} ${TTS.isMale(v) ? '👨' : '👩'}</option>`).join('')}</select></div>`; }).join('')}
+      <div class="muted" style="font-size:12px">ระบบเลือกเสียงชาย/หญิงที่ดีที่สุดในเบราว์เซอร์ให้อัตโนมัติ ถ้าเครื่องไม่มีเสียงผู้ชายภาษาจีน จะใช้เสียงที่มีแล้วปรับโทนให้ต่ำลง (Microsoft Edge มีเสียงจีน Natural ทั้งชายและหญิง)</div>
+      <button class="btn sm ghost" id="btnTestV" style="margin-top:8px">▶️ ฟังเสียงครูทั้ง 2 คน</button>
+<div class="set"><label>ความเร็วเสียงพูด</label><select data-sel="rate">${[0.8, 0.9, 1, 1.1, 1.2].map(r => `<option value="${r}" ${S.rate == r ? 'selected' : ''}>${r}×${r === 1 ? ' (ธรรมชาติ)' : ''}</option>`).join('')}</select></div>
+    <div class="set"><label>ธีม</label><select data-sel="theme"><option value="dark" ${S.theme === 'dark' ? 'selected' : ''}>มืด</option><option value="light" ${S.theme === 'light' ? 'selected' : ''}>สว่าง</option></select></div>`;
+}
+$('#setIn').addEventListener('click', async e => {
+  const t = e.target.closest('[data-tg]'); if (t) { S[t.dataset.tg] = !S[t.dataset.tg]; saveS(); t.classList.toggle('on', S[t.dataset.tg]); if (t.dataset.tg === 'useFree') AI.freeDead = false; }
+  if (e.target.id === 'btnTestV') { for (const p of PERSONAS) { if (!$('#sheetSettings').classList.contains('on')) break; toast(`${p.name} ${p.age} · ${p.city} · ${TTS.label(p)}`); await TTS.speak(`你好，我是${p.name}。今天我们一起练习说中文吧！`, p); await sleep(250); } }
+  if (e.target.id === 'btnTestAI') { $('#aiTest').innerHTML = '<span class="spin"></span>'; try { const r = await AI.chat([{ role: 'system', content: 'Return ONLY JSON {"ok":true,"zh":"一句中文问候"}' }, { role: 'user', content: 'test' }], { timeout: 25000 }); $('#aiTest').textContent = `✅ ${AI.stats.last}: ${r.zh || 'OK'}`; } catch (x) { $('#aiTest').textContent = '❌ ' + x.message; } }
+  if (e.target.id === 'btnTestMic') {
+    if (busy.recording || Practice.rec || Review.patching) return;
+    const out = $('#micTest'); out.textContent = '🎙 พูดอะไรก็ได้ 4 วินาที…';
+    try { await Mic.begin(Mic.mode() === 'whisper' ? null : S.srLang, x => { out.textContent = x; }); await sleep(4000); const r = await Mic.end();
+      out.textContent = r.text ? `✅ ได้ยิน: ${r.text}${Mic.usedWhisper ? ' (Whisper)' : ' (เบราว์เซอร์)'}` : `❌ ${sttProblem() || 'ไม่ได้ข้อความ'}`; }
+    catch (x) { out.textContent = '❌ ' + (x.message === 'mic-denied' ? 'ไม่ได้รับสิทธิ์ไมค์' : 'เปิดไมค์ไม่ได้'); }
+  }
+});
+$('#setIn').addEventListener('change', e => {
+  const vk = e.target.dataset.voice; if (vk) { S[vk] = e.target.value; saveS(); TTS.assignVoices(); renderSettings(); return; }
+  const s = e.target.dataset.sel; if (s) { S[s] = s === 'rate' ? +e.target.value : e.target.value; saveS(); applyTheme(); if (s === 'tts') renderSettings(); }
+  const i = e.target.dataset.in; if (i) { S[i] = e.target.value.trim(); saveS(); if (i === 'groqKey') { Mic.srBroken = false; S.groqModels = []; S.groqStt = []; if (!S.groqKey) { S.groqKey = EMBED_GROQ; S.customKey = false; } else S.customKey = S.groqKey !== EMBED_GROQ; saveS(); startConn(); } if (i === 'azKey') renderSettings(); }
+});
+function applyTheme() { document.body.classList.toggle('light', S.theme === 'light'); }
+
+/* ======================= Home ======================= */
+function renderDiag() {
+  const c = AI.conn || {};
+  const li = PERSONAS[0], wg = PERSONAS[1];
+  const pills = [
+    c.state === 'ok' ? `<span class="pill g">🤖 Groq · ${esc(c.model || '')}</span>` : c.state === 'fail' ? `<span class="pill r">🤖 เชื่อม AI ไม่ได้</span>` : `<span class="pill y">🤖 กำลังเชื่อม…</span>`,
+    navigator.onLine ? `<span class="pill g">🌐 ออนไลน์</span>` : `<span class="pill r">📴 ไม่มีเน็ต</span>`,
+    Mic.mode() === 'whisper' ? `<span class="pill g">🎙 ถอดเสียงทั้งประโยค (Whisper)</span>` : Mic.mode() === 'browser' ? `<span class="pill">🎙 ถอดเสียงแบบเบราว์เซอร์</span>` : `<span class="pill">⌨️ พิมพ์แทนการพูด</span>`,
+    `<span class="pill">🔊 👩 ${esc(TTS.short((TTS.voiceFor(li) || {}).name) || 'ค่าเริ่มต้น')} · 👨 ${esc(TTS.short((TTS.voiceFor(wg) || {}).name) || 'ค่าเริ่มต้น')}</span>`
+  ];
+  $('#diag').innerHTML = pills.join('');
+  const w = [];
+  if (c.state === 'ok' && AI.stats.fail && AI.stats.lastErr) w.push(`AI ครั้งล่าสุดไม่สำเร็จ: <b>${esc(AI.stats.lastErr)}</b>`);
+  if (TTS.ok && TTS.voices.length && !TTS.maleCount()) w.push('เครื่องนี้ไม่มีเสียงผู้ชายภาษาจีน — 王老师 ใช้เสียงที่มีแล้วปรับโทนให้ต่ำลง (เลือกเสียงเองได้ที่ ⚙️)');
+  if (TTS.ok && !TTS.voices.length) w.push('ไม่พบเสียงภาษาจีนในเบราว์เซอร์นี้ — แนะนำเปิดด้วย Microsoft Edge');
+  $('#diagWarn').innerHTML = w.map(x => `<div class="infobox">${x}</div>`).join('');
+}
+function renderHome() {
+  renderSetup();
+  $('#personaSeg').innerHTML = `<button class="${selPersona === 'random' ? 'sel' : ''}" data-persona="random">🎲 สุ่มสลับครู<span class="vb">หญิง / ชาย</span></button>` +
+    PERSONAS.map(p => `<button class="${selPersona === p.id ? 'sel' : ''}" data-persona="${p.id}" title="${esc(p.th)}">${p.g === 'f' ? '👩' : '👨'} <span class="zh">${p.name}</span> ${p.g === 'f' ? 'ครูผู้หญิง' : 'ครูผู้ชาย'}<span class="vb">${esc(TTS.label(p))}</span></button>`).join('');
+  const done = Object.keys(store.get('picDone', {})).length;
+  $('#btnPic').innerHTML = `🖼️ ฝึกอธิบายรูปภาพ (${done}/${PICS.length} รูป) — ครูตรวจ + สอนคำศัพท์`;
+  renderDiag();
+}
+document.addEventListener('click', e => { const p = e.target.closest('[data-persona]'); if (p) { selPersona = p.dataset.persona; renderHome(); } });
+function goHome() { TTS.stop(); Mic.cancel(); Review.abort(); Pic.abort(); sess = null; busy.recording = null; busy.thinking = busy.speaking = false; AudioStore.clear(); closeSheet('sheetReview'); show('home'); renderHome(); }
+
+/* ======================= wiring ======================= */
+$('#btnStart').onclick = () => {
+  if (!AI.ready() || (AI.conn && AI.conn.state === 'fail')) { toast('ยังเชื่อม AI ไม่ได้ — ดูวิธีแก้ในกล่องด้านบน', 4000); $('#setupCard').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  startSession(selPersona);
+};
+$('#btnPic').onclick = () => { if (AI.conn && AI.conn.state === 'fail') { toast('ยังเชื่อม AI ไม่ได้ — ดูวิธีแก้ในกล่องด้านบน', 4000); return; } Pic.open(store.get('picLast', null)); };
+$('#btnPicHome').onclick = goHome;
+$('#picPrev').onclick = () => Pic.open(Pic.i - 1);
+$('#picNext').onclick = () => Pic.open(Pic.i + 1);
+$('#picRand').onclick = () => Pic.open(null);
+$('#picMic').onclick = () => Pic.toggle();
+$('#picType').onclick = () => { TTS.stop(); Review.open('', null, '', 'pic'); };
+$('#btnMic').onclick = () => onMic('zh');
+$('#btnMicTh').onclick = () => onMic('th');
+$('#btnReplay').onclick = () => { const t = lastBot(); if (t && !busy.speaking) botSay(t); };
+$('#btnSlow').onclick = () => { const t = lastBot(); if (t && !busy.speaking) botSay(t, true); };
+$('#btnHint').onclick = openHint;
+$('#btnType').onclick = () => { if (busy.speaking) { TTS.stop(); busy.speaking = false; setMic(); } Review.open('', null); };
+$('#btnEnd').onclick = () => { if (!userTurns().length) return goHome(); finish(); };
+$('#btnHang').onclick = () => { if (!userTurns().length || confirm('วางสายโดยไม่ดูผล?')) goHome(); };
+$('#btnSend').onclick = () => { if (Review.patching) return toast('กด ■ หยุดการพูดแก้ก่อน'); if (Review.dest === 'pic') Pic.submit($('#revText').value, $('#sheetReview')._audio); else submit($('#revText').value, $('#sheetReview')._audio); };
+$('#btnRedo').onclick = () => { Review.abort(); closeSheet('sheetReview'); if (Review.dest === 'pic') Pic.toggle(); else onMic('zh'); };
+$('#revText').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !e.isComposing) { e.preventDefault(); $('#btnSend').click(); } });
+$('#btnSettings').onclick = () => { renderSettings(); openSheet('sheetSettings'); };
+$('#sheetSettings').addEventListener('click', e => { if (e.target.closest('[data-close]') || e.target.id === 'sheetSettings') setTimeout(renderHome, 0); });
+$('#btnHistory').onclick = () => { AudioStore.clear(); renderHistory('h'); show('history'); };
+$('#btnHisBack').onclick = goHome;
+$('#btnRepHome').onclick = goHome;
+document.addEventListener('keydown', e => {
+  if (e.code !== 'Space' || /TEXTAREA|INPUT|SELECT/.test(e.target.tagName)) return;
+  if ($('#sheetVocab').classList.contains('on')) { const b = document.querySelector('#sheetVocab [data-pmic]'); if (b) { e.preventDefault(); Practice.toggle(b); } return; }
+      if ($('#call').classList.contains('on') && !document.querySelector('.sheet.on')) { e.preventDefault(); onMic(busy.recording === 'th' ? 'th' : 'zh'); }
+    else if ($('#pic').classList.contains('on') && !document.querySelector('.sheet.on')) { e.preventDefault(); Pic.toggle(); }
+});
+window.addEventListener('online', renderDiag); window.addEventListener('offline', renderDiag);
+applyTheme(); renderCCBtn(); renderHome();
+startConn();
+</script></body></html>
